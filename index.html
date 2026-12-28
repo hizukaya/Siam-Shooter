@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ปทุมโลหิต: ล่าอสูรสยาม — Blood Lotus: Siam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Kanit:wght@400;600;700;800&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="src/styles.css" />
+  <link rel="stylesheet" href="src/ui/uiDialogue.css" />
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js"></script>
+</head>
+<body>
+  <div id="game-container"></div>
+
+  <!-- Loading Overlay -->
+  <div id="loading-screen" class="overlay overlay-opaque">
+    <div class="loading-box">
+      <div class="thai-crest">ปทุมโลหิต: ล่าอสูรสยาม</div>
+      <div class="loading-sub">กำลังปลุกตาข่ายยันต์จตุรทิศและสมรภูมิทั้ง 5 บท...</div>
+      <div class="progress-track">
+        <div id="loading-bar" class="progress-fill" style="width: 35%"></div>
+      </div>
+      <div id="loading-label" class="loading-status">เตรียมศาสตราอาคมและบรรยากาศแสงเงา...</div>
+    </div>
+  </div>
+
+  <!-- Redesigned Main Menu -->
+  <div id="main-menu" class="overlay menu-overlay hidden">
+    <div class="menu-panel">
+      <div class="game-badge">DARK THAI OCCULT ACTION • บทที่ ๑–๘</div>
+      <h1 class="game-title">ปทุมโลหิต</h1>
+      <p class="game-subtitle">ล่าอสูรสยาม • BLOOD LOTUS: SIAM</p>
+      <p class="game-hook">สุริยคราสสีเลือดปลดผนึกจตุรทิศ... รวมพลัง 4 มือปราบและ 12 ศาสตราฝ่า 8 สมรภูมิหยุดยั้ง ดร.เมฆา</p>
+
+      <div class="menu-telemetry">
+        <div class="tele-pill"><span>แต้มบุญสะสม</span><strong id="menu-merit">0</strong></div>
+        <div class="tele-pill"><span>สถิติสูงสุด</span><strong id="menu-best-score">0</strong></div>
+        <div class="tele-pill"><span>นักปราบ</span><strong>4 สาย • 12 ศาสตรา</strong></div>
+      </div>
+
+      <div class="menu-buttons">
+        <button id="btn-continue" class="btn btn-continue hidden">เล่นต่อภารกิจเดิม (ด่าน 1)</button>
+        <button id="btn-campaign" class="btn btn-primary btn-hero-cta">ออกล่าตามเนื้อเรื่อง (8 บท)</button>
+        <div class="menu-btn-triple">
+          <button id="btn-survive" class="btn btn-secondary">เอาชีวิตรอด</button>
+          <button id="btn-bossrush" class="btn btn-secondary">Boss Rush (8)</button>
+          <button id="btn-meta" class="btn btn-secondary">สมุดข่อย &amp; เครื่องราง</button>
+        </div>
+        <div class="menu-btn-triple">
+          <button id="btn-help" class="btn btn-ghost">คู่มือ (F1)</button>
+          <button id="btn-scores" class="btn btn-ghost">ทำเนียบผู้กล้า</button>
+          <button id="btn-options" class="btn btn-ghost">ตั้งค่าเสียง/แสง</button>
+        </div>
+      </div>
+
+      <div class="menu-footer">
+        <span>WASD เดิน • คลิกซ้าย ยิง/ฟาดพัด • Shift พุ่งหลบ • Q ท้าวเวสสุวรรณ • F ไฟฉาย</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mode / Difficulty / Stage Setup -->
+  <div id="setup-modal" class="overlay hidden">
+    <div class="modal-card">
+      <h2 id="setup-title">เตรียมปฏิบัติการ</h2>
+      <div class="form-group">
+        <label for="player-name-input">ชื่อผู้ปฏิบัติการ</label>
+        <input id="player-name-input" type="text" maxlength="16" value="ผู้กองสยาม" />
+      </div>
+      <div class="form-group">
+        <label>เลือกนักปราบอสูร (Hero Class)</label>
+        <div class="hero-pick-grid" id="hero-group">
+          <button type="button" class="hero-pick-card active" data-hero="hero">
+            <img src="./assets/sprites/hero.png" alt="ผู้กองสยาม" />
+            <div><strong>ผู้กองสยาม</strong><span>สมดุล • ปัดกระสุน+พัดยันต์</span></div>
+          </button>
+          <button type="button" class="hero-pick-card" data-hero="hero_naree">
+            <img src="./assets/sprites/hero_naree.png" alt="หมอผีนารี" />
+            <div><strong>หมอผีนารี</strong><span>ไว+คริ • ลูกซอง+มีดหมอ</span></div>
+          </button>
+          <button type="button" class="hero-pick-card" data-hero="hero_khongkha">
+            <img src="./assets/sprites/npc_monk.png" alt="มหาเถรคงคา" />
+            <div><strong>มหาเถรคงคา</strong><span>HP175 • โดมสะท้อน+สายสิญจน์</span></div>
+          </button>
+          <button type="button" class="hero-pick-card" data-hero="hero_chakraphon">
+            <img src="./assets/sprites/hero_singha.png" alt="จักรพล" />
+            <div><strong>จักรพล</strong><span>3 โดรนกุมาร • เลเซอร์+หนุมาน</span></div>
+          </button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>ระดับความยาก</label>
+        <div class="seg-group" id="difficulty-group">
+          <button type="button" class="seg-btn" data-diff="easy">ง่าย</button>
+          <button type="button" class="seg-btn active" data-diff="normal">ปกติ</button>
+          <button type="button" class="seg-btn" data-diff="hard">โหด</button>
+        </div>
+      </div>
+      <div class="form-group" id="stage-select-group">
+        <label>เลือกสมรภูมิเริ่มต้น (ด่าน 1 - 8)</label>
+        <div class="seg-group seg-grid-4" id="stage-group">
+          <button type="button" class="seg-btn active" data-stage="0">1. วัดพายุ</button>
+          <button type="button" class="seg-btn" data-stage="1">2. เยาวราช</button>
+          <button type="button" class="seg-btn" data-stage="2">3. อู่รถผี</button>
+          <button type="button" class="seg-btn" data-stage="3">4. ตลาดน้ำ</button>
+          <button type="button" class="seg-btn" data-stage="4">5. บึงบัว</button>
+          <button type="button" class="seg-btn" data-stage="5">6. แล็บลับ</button>
+          <button type="button" class="seg-btn" data-stage="6">7. สะพาน</button>
+          <button type="button" class="seg-btn" data-stage="7">8. มหาวิหาร</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;color:#fda4af;">
+          <input id="chk-blood-moon" type="checkbox" style="width:auto;" />
+          <span>🔥 Blood Moon Heat (ศัตรูไว +20%, ความมืดสูง, แต้มบุญ x2)</span>
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-setup-back" class="btn btn-ghost">ย้อนกลับ</button>
+        <button id="btn-setup-start" class="btn btn-primary">ลุยเลย!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Meta Progression & Bestiary Modal -->
+  <div id="meta-modal" class="overlay hidden">
+    <div class="modal-card modal-shop">
+      <div class="shop-header">
+        <div>
+          <h2>สมุดข่อย &amp; เครื่องรางถาวร</h2>
+          <span class="shop-sub">ปลดล็อกเครื่องรางติดตัวถาวรและดูสถิติล่าอสูร (+15% ดาเมจเมื่อครบเป้า)</span>
+        </div>
+        <div class="shop-money">แต้มบุญ: <span id="meta-merit-val">0</span></div>
+      </div>
+      <div class="shop-tabs">
+        <button class="tab-btn active" data-metatab="talismans">เครื่องรางถาวร</button>
+        <button class="tab-btn" data-metatab="bestiary">สมุดข่อยอสูร (30 ตน)</button>
+      </div>
+      <div id="meta-items" class="shop-grid"></div>
+      <div class="modal-actions">
+        <button id="btn-meta-close" class="btn btn-primary">กลับหน้าหลัก</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Roguelite Perk Draft Modal -->
+  <div id="perk-modal" class="overlay hidden">
+    <div class="modal-card modal-wide">
+      <div class="mission-tag">บรรลุยอดสังหาร • เลือก 1 วิชาอาคม</div>
+      <h2>ปลุกพลังอาคมประจำรอบ</h2>
+      <div id="perk-grid" class="draft-grid"></div>
+    </div>
+  </div>
+
+  <!-- Cursed Shrine Modal -->
+  <div id="shrine-modal" class="overlay hidden">
+    <div class="modal-card modal-wide">
+      <div class="mission-tag">ศาลเจ้าต้องสาป • เสี่ยงเพื่อพลังเหนือขีดจำกัด</div>
+      <h2>ยื่นข้อเสนอกับวิญญาณศาลเจ้า</h2>
+      <div id="shrine-grid" class="draft-grid"></div>
+      <div class="modal-actions">
+        <button id="btn-shrine-skip" class="btn btn-ghost">ปฏิเสธคำสาป (เล่นต่อ)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Story & Boss Dialogue Modal (Hades-style Visual Narrative) -->
+  <div id="story-modal" class="overlay hidden">
+    <div class="modal-card modal-wide story-card">
+      <div class="story-header">
+        <img id="story-portrait" class="story-portrait" src="./assets/sprites/hero.png" alt="" />
+        <div class="story-body">
+          <div id="story-speaker" class="story-speaker">ผู้กองสยาม</div>
+          <p id="story-text" class="story-text"></p>
+        </div>
+      </div>
+      <div id="story-choices" class="story-choices"></div>
+      <div class="modal-actions">
+        <button id="btn-story-skip" class="btn btn-ghost">ข้ามเนื้อเรื่อง</button>
+        <button id="btn-story-next" class="btn btn-primary">อ่านต่อ ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mission Briefing -->
+  <div id="briefing-modal" class="overlay hidden">
+    <div class="modal-card modal-wide">
+      <div class="mission-tag" id="brief-tag">ด่านที่ 1</div>
+      <h2 id="brief-title">ลานวัดสุริยารามคืนพายุ</h2>
+      <p id="brief-desc" class="brief-text"></p>
+      <div class="brief-tip-box">
+        <strong>คำแนะนำยุทธวิธี:</strong>
+        <span id="brief-tip"></span>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-brief-shop" class="btn btn-secondary">ร้านค้า &amp; อัปเกรด</button>
+        <button id="btn-brief-launch" class="btn btn-primary">เข้าสู่พื้นที่ปฏิบัติการ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shop Modal -->
+  <div id="shop-modal" class="overlay hidden">
+    <div class="modal-card modal-shop">
+      <div class="shop-header">
+        <div>
+          <h2>คลังแสงและวิชาอาคม</h2>
+          <span class="shop-sub">ซื้อศาสตรา กระสุน เกราะ และปลุกวิชาเสริมแกร่ง</span>
+        </div>
+        <div class="shop-money">งบประมาณ: <span id="shop-money-val">0</span> ฿</div>
+      </div>
+
+      <div class="shop-tabs">
+        <button class="tab-btn active" data-tab="weapons">ศาสตราอาคม</button>
+        <button class="tab-btn" data-tab="ammo">กระสุน</button>
+        <button class="tab-btn" data-tab="gear">ของขลัง &amp; เกราะ</button>
+        <button class="tab-btn" data-tab="implants">วิชาอาคม</button>
+      </div>
+
+      <div id="shop-items" class="shop-grid"></div>
+
+      <div class="modal-actions">
+        <button id="btn-shop-close" class="btn btn-primary">เสร็จสิ้น / ออกปฏิบัติการ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Options Modal -->
+  <div id="options-modal" class="overlay hidden">
+    <div class="modal-card">
+      <h2>ตั้งค่าระบบเสียงและแสง</h2>
+      <div class="form-group">
+        <label>ความดังดนตรี: <span id="opt-music-lbl">60%</span></label>
+        <input id="opt-music" type="range" min="0" max="100" value="60" />
+      </div>
+      <div class="form-group">
+        <label>ความดังเสียงเอฟเฟกต์: <span id="opt-sfx-lbl">75%</span></label>
+        <input id="opt-sfx" type="range" min="0" max="100" value="75" />
+      </div>
+      <div class="form-group">
+        <label>ความเข้มแสง Bloom</label>
+        <div class="seg-group" id="quality-group">
+          <button type="button" class="seg-btn" data-qual="low">นุ่มนวล</button>
+          <button type="button" class="seg-btn active" data-qual="medium">สมดุล</button>
+          <button type="button" class="seg-btn" data-qual="high">จัดเต็ม</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+          <input id="opt-reduce-shake" type="checkbox" style="width:auto;" />
+          <span>ลดแรงสั่นหน้าจอและแสงแฟลช</span>
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-options-close" class="btn btn-primary">บันทึกและปิด</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Help Modal (F1) -->
+  <div id="help-modal" class="overlay hidden">
+    <div class="modal-card modal-wide">
+      <h2>คู่มือยุทธวิธี &amp; คอมโบธาตุ (F1)</h2>
+      <div class="help-grid">
+        <div>
+          <h3>การควบคุม</h3>
+          <ul class="help-list">
+            <li><b>W A S D / ลูกศร</b> : เคลื่อนที่รอบทิศทาง</li>
+            <li><b>เมาส์ + คลิกซ้าย</b> : เล็งและยิงศาสตรา</li>
+            <li><b>Shift / คลิกขวา</b> : พุ่งหลบ (Dash เฉียดตาย = รีเซ็ต+กระสุนฟรี!)</li>
+            <li><b>Q</b> : อัญเชิญท้าวเวสสุวรรณกวาดอสูร (เมื่อเกจเต็ม 100%)</li>
+            <li><b>E</b> : เปิดศาลเจ้าต้องสาปกลางด่าน</li>
+            <li><b>Space / F / B</b> : จุดประทัด / ไฟฉาย / ร้านค้า</li>
+          </ul>
+        </div>
+        <div>
+          <h3>คอมโบธาตุ &amp; กลไก</h3>
+          <ul class="help-list">
+            <li><b>สายฟ้าตะกรุด + บ่อน้ำ/พรายน้ำ</b> : ช็อตไฟฟ้าแตกกระจาย 2x</li>
+            <li><b>หมอกพิษผีโพง + ระเบิด/ประทัด</b> : จุดระเบิดหมอกพิษเป็นลูกไฟใหญ่</li>
+            <li><b>ยิงประตูมิติ (Portals)</b> : ผนึกประตูหยุดมอนเกิด + รับ 250 ฿</li>
+            <li><b>ตบะแตก (Fever)</b> : ฆ่าต่อเนื่อง 12 ตัว ยิงเร็ว+แรงสุดขีด</li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-help-close" class="btn btn-primary">เข้าใจแล้ว</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- High Scores Modal -->
+  <div id="scores-modal" class="overlay hidden">
+    <div class="modal-card">
+      <h2>ทำเนียบผู้กล้า</h2>
+      <div id="scores-list" class="scores-table"></div>
+      <div class="modal-actions">
+        <button id="btn-scores-close" class="btn btn-primary">ปิด</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pause Modal -->
+  <div id="pause-modal" class="overlay hidden">
+    <div class="modal-card">
+      <h2>พักเกมชั่วคราว</h2>
+      <div class="menu-buttons">
+        <button id="btn-resume" class="btn btn-primary">เล่นต่อ</button>
+        <button id="btn-pause-shop" class="btn btn-secondary">ร้านค้า &amp; อัปเกรด (B)</button>
+        <button id="btn-pause-options" class="btn btn-ghost">ตั้งค่าเสียง / แสง</button>
+        <button id="btn-pause-help" class="btn btn-ghost">วิธีเล่น</button>
+        <button id="btn-quit" class="btn btn-danger">กลับเมนูหลัก</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mission Complete / Game Over Modal -->
+  <div id="result-modal" class="overlay hidden">
+    <div class="modal-card">
+      <div id="result-badge" class="mission-tag">สรุปผลปฏิบัติการ</div>
+      <h2 id="result-title">ภารกิจสำเร็จ!</h2>
+      <p id="result-sub" class="brief-text"></p>
+      <div class="result-stats">
+        <div><span>คะแนนรวม</span><strong id="res-score">0</strong></div>
+        <div><span>สังหารอสูร</span><strong id="res-kills">0</strong></div>
+        <div><span>งบประมาณคงเหลือ</span><strong id="res-money">0 ฿</strong></div>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-res-menu" class="btn btn-ghost">เมนูหลัก</button>
+        <button id="btn-res-next" class="btn btn-primary">ด่านถัดไป</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- In-Game HUD -->
+  <div id="hud" class="hud hidden">
+    <div class="hud-panel hud-top-left">
+      <div class="hud-row">
+        <span class="hud-label">พลังชีวิต</span>
+        <span id="hud-hp-text" class="hud-value">130 / 130</span>
+      </div>
+      <div class="bar-track">
+        <div id="hud-hp-bar" class="bar-fill bar-hp" style="width: 100%"></div>
+      </div>
+      <div class="hud-row hud-armor-row">
+        <span class="hud-label">เกราะ</span>
+        <span id="hud-armor-text" class="hud-value">60</span>
+      </div>
+      <div class="bar-track bar-small">
+        <div id="hud-armor-bar" class="bar-fill bar-armor" style="width: 60%"></div>
+      </div>
+      <div class="hud-badges">
+        <span id="hud-lives" class="badge">คุ้มภัย: 3</span>
+        <span id="hud-dynamite" class="badge">ประทัด: 2</span>
+        <span id="hud-dash" class="badge badge-ready">Dash พร้อม</span>
+        <button id="hud-guardian" class="badge badge-ready mini-badge-btn" title="กด Q เพื่ออัญเชิญ">[Q] ท้าวเวสสุวรรณ 100%</button>
+        <span id="hud-drone" class="badge hidden">กุมารทอง</span>
+      </div>
+    </div>
+
+    <div class="hud-panel hud-top-center">
+      <div id="hud-mission-name" class="hud-mission">ด่าน 1: ลานวัดสุริยารามคืนพายุ</div>
+      <div id="hud-objective" class="hud-obj">สังหารอสูร: 0 / 75</div>
+      <div id="hud-combo" class="combo-pill hidden">COMBO x0</div>
+      <div id="hud-boss-wrap" class="boss-wrap hidden">
+        <div id="hud-boss-name" class="boss-name">บอส</div>
+        <div class="bar-track boss-track">
+          <div id="hud-boss-bar" class="bar-fill bar-boss" style="width: 100%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-panel hud-top-right">
+      <div class="hud-stat"><span>คะแนน:</span> <strong id="hud-score">0</strong></div>
+      <div class="hud-stat money"><span>เงิน:</span> <strong id="hud-money">450 ฿</strong></div>
+      <div class="hud-actions">
+        <button id="hud-btn-shop" class="mini-btn" title="ร้านค้า (B)">ร้านค้า</button>
+        <button id="hud-btn-light" class="mini-btn" title="ไฟฉาย (F)">ไฟฉาย</button>
+        <button id="hud-btn-pause" class="mini-btn" title="หยุดเกม (Esc)">พัก</button>
+      </div>
+    </div>
+
+    <div id="hud-toast" class="hud-toast hidden"></div>
+
+    <!-- Anime Cut-In Portrait Banner -->
+    <div id="anime-cutin" class="anime-cutin hidden">
+      <img id="cutin-img" class="cutin-img" src="" alt="" />
+      <div class="cutin-text">
+        <div id="cutin-title" class="cutin-title">BOSS</div>
+        <div id="cutin-sub" class="cutin-sub">ระวัง!</div>
+      </div>
+    </div>
+
+    <div class="hud-bottom">
+      <div id="hud-weapon-strip" class="weapon-strip"></div>
+    </div>
+
+    <div id="touch-controls" class="touch-controls hidden">
+      <div id="touch-move-pad" class="touch-pad">เดิน</div>
+      <div class="touch-right-cluster">
+        <div class="touch-action-col">
+          <button id="touch-guardian-btn" class="touch-mini">อัญเชิญ [Q]</button>
+          <button id="touch-dash-btn" class="touch-mini">Dash</button>
+          <button id="touch-tnt-btn" class="touch-mini">ประทัด</button>
+        </div>
+        <div id="touch-aim-pad" class="touch-pad touch-fire">เล็ง/ยิง</div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
