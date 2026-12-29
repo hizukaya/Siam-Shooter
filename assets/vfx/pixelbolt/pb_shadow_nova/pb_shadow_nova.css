@@ -1,0 +1,24 @@
+/* Pixelbolt: atlas coordinates are pixels at the exported scale. */
+.pf-pb_shadow_nova {
+  display: inline-block;
+  width: 64px; height: 64px;
+  background-image: url("pb_shadow_nova.png");
+  background-repeat: no-repeat; image-rendering: pixelated;
+}
+.pf-pb_shadow_nova-area { background-position: -0px -0px; animation: pf-pb_shadow_nova-area 1201ms steps(1, end) 1 forwards; }
+@keyframes pf-pb_shadow_nova-area {
+  0% { background-position: -0px -0px; }
+  8.32639467% { background-position: -64px -0px; }
+  16.65278934% { background-position: -128px -0px; }
+  25.14571191% { background-position: -192px -0px; }
+  33.88842631% { background-position: -256px -0px; }
+  38.38467943% { background-position: -320px -0px; }
+  47.96003331% { background-position: -384px -0px; }
+  58.45129059% { background-position: -448px -0px; }
+  70.35803497% { background-position: -0px -64px; }
+  84.01332223% { background-position: -64px -64px; }
+  100% { background-position: -64px -64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-pb_shadow_nova-area { animation: none; }
+}

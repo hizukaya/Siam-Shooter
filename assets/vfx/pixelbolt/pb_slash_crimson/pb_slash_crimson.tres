@@ -1,0 +1,83 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="pb_slash_crimson.png" id="1_sheet"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_slash_hit_0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 0, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_slash_hit_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(80, 0, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_slash_hit_2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(160, 0, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_slash_hit_3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(240, 0, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_slash_hit_4"]
+atlas = ExtResource("1_sheet")
+region = Rect2(320, 0, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_slash_hit_5"]
+atlas = ExtResource("1_sheet")
+region = Rect2(400, 0, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_slash_hit_6"]
+atlas = ExtResource("1_sheet")
+region = Rect2(480, 0, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_slash_hit_7"]
+atlas = ExtResource("1_sheet")
+region = Rect2(560, 0, 80, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_slash_hit_8"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 64, 80, 64)
+filter_clip = true
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_slash_hit_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_slash_hit_1")
+}, {
+"duration": 1.025,
+"texture": SubResource("AtlasTexture_slash_hit_2")
+}, {
+"duration": 1.075,
+"texture": SubResource("AtlasTexture_slash_hit_3")
+}, {
+"duration": 1.15,
+"texture": SubResource("AtlasTexture_slash_hit_4")
+}, {
+"duration": 1.3,
+"texture": SubResource("AtlasTexture_slash_hit_5")
+}, {
+"duration": 1.525,
+"texture": SubResource("AtlasTexture_slash_hit_6")
+}, {
+"duration": 1.825,
+"texture": SubResource("AtlasTexture_slash_hit_7")
+}, {
+"duration": 2.25,
+"texture": SubResource("AtlasTexture_slash_hit_8")
+}],
+"loop": false,
+"name": &"slash-hit",
+"speed": 25.0
+}]

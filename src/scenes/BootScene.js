@@ -1,5 +1,6 @@
 import { buildAllProceduralTextures } from '../render/stageArt.js';
 import { buildAnimatedSpriteSheets } from '../render/spriteAnimator.js';
+import { PIXELBOLT_MANIFEST, ENEMY_VFX_MANIFEST, PIXELFX_MANIFEST } from '../render/vfxEngine.js';
 
 export class BootScene extends Phaser.Scene {
   constructor() {
@@ -11,6 +12,8 @@ export class BootScene extends Phaser.Scene {
       'hero',
       'hero_naree',
       'hero_singha',
+      'hero_tiger',
+      'hero_buakaew',
       'npc_monk',
       'lotus_crawler',
       'cyber_phiphong',
@@ -24,19 +27,30 @@ export class BootScene extends Phaser.Scene {
       'possessed_vehicle',
       'blood_lotus_deity'
     ];
-    const proceduralSheetKeys = new Set(['hero_singha', 'kuman_cyber', 'yak_guardian']);
+    // All 17 characters now load unified Aseprite-format animated sheets (PNG + JSON with eased frame timings!)
     for (const key of sprites) {
       this.load.image(key, `./assets/sprites/${key}.png`);
-      if (!proceduralSheetKeys.has(key)) {
-        this.load.aseprite(`sheet_${key}`, `./assets/sprites/aseprite/${key}.png`, `./assets/sprites/aseprite/${key}.json`);
-      }
+      this.load.aseprite(`sheet_${key}`, `./assets/sprites/aseprite/${key}.png`, `./assets/sprites/aseprite/${key}.json`);
     }
     this._charKeys = sprites;
 
-    // Real ASF-generated seamless 512x512 stage floors (Stages 1-3)
+    // Load 15 baked Pixelbolt deterministic 2D pixel-art VFX sprite sheets
+    for (const fx of PIXELBOLT_MANIFEST) {
+      this.load.spritesheet(fx.key, fx.png, { frameWidth: fx.fw, frameHeight: fx.fh });
+    }
+    // Load 6 animated Dark-Anime Enemy Attack VFX sprite sheets
+    for (const efx of ENEMY_VFX_MANIFEST) {
+      this.load.spritesheet(efx.key, efx.png, { frameWidth: efx.fw, frameHeight: efx.fh });
+    }
+    // Load 10 silky-smooth 30fps @pixelfx physics-simulated VFX sprite sheets
+    for (const pfx of PIXELFX_MANIFEST) {
+      this.load.spritesheet(pfx.key, pfx.png, { frameWidth: pfx.fw, frameHeight: pfx.fh });
+    }
+
+    // Lazy-load optimization: preload ONLY menu backdrop + Stage 1 floor at boot!
+    // Stages 2-11 floors load lazily inside PlayScene when entering each stage (saves ~4.5 MB upfront!).
     this.load.image('floor_storm_temple', './assets/stages/floor_storm_temple.png');
-    this.load.image('floor_neon_alley', './assets/stages/floor_neon_alley.png');
-    this.load.image('floor_blood_swamp', './assets/stages/floor_blood_swamp.png');
+    this.load.image('floor_blood_sanctum', './assets/stages/floor_blood_sanctum.png');
 
     // Real ASF-extracted high-detail dark-anime Thai environment landmarks
     const stageProps = [
@@ -49,6 +63,16 @@ export class BootScene extends Phaser.Scene {
     ];
     for (const key of stageProps) {
       this.load.image(key, `./assets/stages/props/${key}.png`);
+    }
+
+    // Crisp CC0 16x16 @pixel-sprites real-world environmental clutter props
+    const detailProps = [
+      'prop_lantern_warm', 'prop_lantern_red', 'prop_lantern_ghost',
+      'prop_traffic_cone', 'prop_lotus_pad', 'prop_lotus_withered',
+      'prop_spirit_stone', 'prop_clay_vase', 'prop_cursed_skull'
+    ];
+    for (const key of detailProps) {
+      this.load.image(key, `./assets/stages/details/${key}.png`);
     }
 
     const vfx = [
@@ -82,6 +106,15 @@ export class BootScene extends Phaser.Scene {
     }
     buildAllProceduralTextures(this);
     buildAnimatedSpriteSheets(this);
+    for (const k of [
+      'prop_lantern_warm', 'prop_lantern_red', 'prop_lantern_ghost',
+      'prop_traffic_cone', 'prop_lotus_pad', 'prop_lotus_withered',
+      'prop_spirit_stone', 'prop_clay_vase', 'prop_cursed_skull'
+    ]) {
+      if (this.textures.exists(k)) {
+        try { this.textures.get(k).setFilter(Phaser.Textures.FilterMode.NEAREST); } catch (_) {}
+      }
+    }
     this.scene.launch('MenuBgScene');
     this.registry.get('onBootComplete')?.();
   }
@@ -109,16 +142,22 @@ export class MenuBgScene extends Phaser.Scene {
       this.deityShadow.setPosition(cx, cy - 42 * scaleFactor).setDisplaySize(330 * scaleFactor, 330 * scaleFactor);
     }
     if (this.heroShowcase) {
-      this.heroShowcase.setPosition(cx - 122 * scaleFactor, cy + 72 * scaleFactor).setDisplaySize(148 * scaleFactor, 148 * scaleFactor);
+      this.heroShowcase.setPosition(cx - 175 * scaleFactor, cy + 72 * scaleFactor).setDisplaySize(134 * scaleFactor, 134 * scaleFactor);
     }
     if (this.nareeShowcase) {
-      this.nareeShowcase.setPosition(cx + 122 * scaleFactor, cy + 76 * scaleFactor).setDisplaySize(148 * scaleFactor, 148 * scaleFactor);
+      this.nareeShowcase.setPosition(cx + 175 * scaleFactor, cy + 72 * scaleFactor).setDisplaySize(134 * scaleFactor, 134 * scaleFactor);
+    }
+    if (this.tigerShowcase) {
+      this.tigerShowcase.setPosition(cx - 110 * scaleFactor, cy + 92 * scaleFactor).setDisplaySize(134 * scaleFactor, 134 * scaleFactor);
+    }
+    if (this.buakaewShowcase) {
+      this.buakaewShowcase.setPosition(cx + 110 * scaleFactor, cy + 90 * scaleFactor).setDisplaySize(136 * scaleFactor, 136 * scaleFactor);
     }
     if (this.monkShowcase) {
-      this.monkShowcase.setPosition(cx - 42 * scaleFactor, cy + 92 * scaleFactor).setDisplaySize(142 * scaleFactor, 142 * scaleFactor);
+      this.monkShowcase.setPosition(cx - 42 * scaleFactor, cy + 104 * scaleFactor).setDisplaySize(128 * scaleFactor, 128 * scaleFactor);
     }
     if (this.singhaShowcase) {
-      this.singhaShowcase.setPosition(cx + 44 * scaleFactor, cy + 94 * scaleFactor).setDisplaySize(152 * scaleFactor, 152 * scaleFactor);
+      this.singhaShowcase.setPosition(cx + 42 * scaleFactor, cy + 102 * scaleFactor).setDisplaySize(134 * scaleFactor, 134 * scaleFactor);
     }
   }
 
@@ -130,11 +169,11 @@ export class MenuBgScene extends Phaser.Scene {
     this.mandala = this.add.image(width * 0.68, height * 0.5, 'yantra_mandala_crisp')
       .setBlendMode(Phaser.BlendModes.ADD)
       .setTint(0xe11d48)
-      .setAlpha(0.62);
+      .setAlpha(0.32);
     this.mandalaInner = this.add.image(width * 0.68, height * 0.5, 'guardian_giant')
       .setBlendMode(Phaser.BlendModes.ADD)
       .setTint(0xfacc15)
-      .setAlpha(0.38);
+      .setAlpha(0.20);
     this.eclipseHalo = this.add.circle(width * 0.68, height * 0.44, 150, 0xf43f5e, 0)
       .setStrokeStyle(3.5, 0xf43f5e, 0.52);
     this.tweens.add({ targets: this.eclipseHalo, alpha: 0.9, scale: 1.08, duration: 2100, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
@@ -151,6 +190,14 @@ export class MenuBgScene extends Phaser.Scene {
     const nareeKey = this.textures.exists('sheet_hero_naree') ? 'sheet_hero_naree' : 'hero_naree';
     this.nareeShowcase = this.add.sprite(width * 0.74, height * 0.58, nareeKey).setFlipX(true);
     if (this.anims.exists('hero_naree_idle')) this.nareeShowcase.play('hero_naree_idle');
+
+    const tigerKey = this.textures.exists('sheet_hero_tiger') ? 'sheet_hero_tiger' : 'hero_tiger';
+    this.tigerShowcase = this.add.sprite(width * 0.60, height * 0.60, tigerKey);
+    if (this.anims.exists('hero_tiger_idle')) this.tigerShowcase.play('hero_tiger_idle');
+
+    const buakaewKey = this.textures.exists('sheet_hero_buakaew') ? 'sheet_hero_buakaew' : 'hero_buakaew';
+    this.buakaewShowcase = this.add.sprite(width * 0.76, height * 0.60, buakaewKey).setFlipX(true);
+    if (this.anims.exists('hero_buakaew_idle')) this.buakaewShowcase.play('hero_buakaew_idle');
 
     const monkKey = this.textures.exists('sheet_npc_monk') ? 'sheet_npc_monk' : 'npc_monk';
     this.monkShowcase = this.add.sprite(width * 0.65, height * 0.62, monkKey);

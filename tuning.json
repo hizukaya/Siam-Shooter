@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "values": [
+    { "id": "player.speed", "label": "ความเร็วตัวละคร", "value": 270, "min": 150, "max": 480, "step": 10 },
+    { "id": "player.dashCooldown", "label": "คูลดาวน์พุ่งหลบ (วินาที)", "value": 0.9, "min": 0.3, "max": 2.5, "step": 0.1 },
+    { "id": "combat.damageMult", "label": "ตัวคูณพลังโจมตี", "value": 1.0, "min": 0.4, "max": 3.0, "step": 0.05 },
+    { "id": "swarm.density", "label": "ความหนาแน่นฝูงอสูร", "value": 1.0, "min": 0.4, "max": 2.0, "step": 0.1 },
+    { "id": "swarm.hpMult", "label": "ความอึดศัตรู (HP)", "value": 1.0, "min": 0.4, "max": 3.0, "step": 0.1 },
+    { "id": "swarm.usePoolV2", "label": "ใช้ฝูงผี v2.0 (22 ชนิด)", "value": true },
+    { "id": "vfx.bloomStrength", "label": "ความเรืองแสง VFX (Bloom)", "value": 1.25, "min": 0.0, "max": 2.5, "step": 0.05 },
+    { "id": "vfx.shakeStrength", "label": "แรงสั่นกล้อง", "value": 1.0, "min": 0.0, "max": 2.0, "step": 0.1 },
+    { "id": "vfx.darknessAlpha", "label": "ความมืดบรรยากาศ", "value": 0.72, "min": 0.1, "max": 0.92, "step": 0.02 },
+    { "id": "vfx.hitStop", "label": "เปิด Hit-Stop สะใจ", "value": true }
+  ]
+}

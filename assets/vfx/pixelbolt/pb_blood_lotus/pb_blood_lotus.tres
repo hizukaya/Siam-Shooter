@@ -1,0 +1,107 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="pb_blood_lotus.png" id="1_sheet"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fire_explosion_0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 0, 96, 96)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fire_explosion_2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(96, 0, 96, 96)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fire_explosion_3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(192, 0, 96, 96)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fire_explosion_5"]
+atlas = ExtResource("1_sheet")
+region = Rect2(288, 0, 96, 96)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fire_explosion_6"]
+atlas = ExtResource("1_sheet")
+region = Rect2(384, 0, 96, 96)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fire_explosion_8"]
+atlas = ExtResource("1_sheet")
+region = Rect2(480, 0, 96, 96)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fire_explosion_9"]
+atlas = ExtResource("1_sheet")
+region = Rect2(576, 0, 96, 96)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fire_explosion_11"]
+atlas = ExtResource("1_sheet")
+region = Rect2(672, 0, 96, 96)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fire_explosion_12"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 96, 96, 96)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fire_explosion_14"]
+atlas = ExtResource("1_sheet")
+region = Rect2(96, 96, 96, 96)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fire_explosion_15"]
+atlas = ExtResource("1_sheet")
+region = Rect2(192, 96, 96, 96)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fire_explosion_17"]
+atlas = ExtResource("1_sheet")
+region = Rect2(288, 96, 96, 96)
+filter_clip = true
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_fire_explosion_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fire_explosion_2")
+}, {
+"duration": 2.022222222222222,
+"texture": SubResource("AtlasTexture_fire_explosion_3")
+}, {
+"duration": 1.0222222222222221,
+"texture": SubResource("AtlasTexture_fire_explosion_5")
+}, {
+"duration": 2.111111111111111,
+"texture": SubResource("AtlasTexture_fire_explosion_6")
+}, {
+"duration": 1.1111111111111112,
+"texture": SubResource("AtlasTexture_fire_explosion_8")
+}, {
+"duration": 2.3555555555555556,
+"texture": SubResource("AtlasTexture_fire_explosion_9")
+}, {
+"duration": 1.288888888888889,
+"texture": SubResource("AtlasTexture_fire_explosion_11")
+}, {
+"duration": 2.8222222222222224,
+"texture": SubResource("AtlasTexture_fire_explosion_12")
+}, {
+"duration": 1.5777777777777777,
+"texture": SubResource("AtlasTexture_fire_explosion_14")
+}, {
+"duration": 3.577777777777778,
+"texture": SubResource("AtlasTexture_fire_explosion_15")
+}, {
+"duration": 4.2444444444444445,
+"texture": SubResource("AtlasTexture_fire_explosion_17")
+}],
+"loop": false,
+"name": &"fire-explosion",
+"speed": 22.22222222222222
+}]

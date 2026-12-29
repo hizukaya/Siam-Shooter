@@ -1,0 +1,107 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="pb_lightning_strike.png" id="1_sheet"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lightning_strike_0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 0, 96, 104)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lightning_strike_1"]
+atlas = ExtResource("1_sheet")
+region = Rect2(96, 0, 96, 104)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lightning_strike_2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(192, 0, 96, 104)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lightning_strike_3"]
+atlas = ExtResource("1_sheet")
+region = Rect2(288, 0, 96, 104)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lightning_strike_4"]
+atlas = ExtResource("1_sheet")
+region = Rect2(384, 0, 96, 104)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lightning_strike_5"]
+atlas = ExtResource("1_sheet")
+region = Rect2(480, 0, 96, 104)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lightning_strike_6"]
+atlas = ExtResource("1_sheet")
+region = Rect2(576, 0, 96, 104)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lightning_strike_7"]
+atlas = ExtResource("1_sheet")
+region = Rect2(672, 0, 96, 104)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lightning_strike_8"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 104, 96, 104)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lightning_strike_9"]
+atlas = ExtResource("1_sheet")
+region = Rect2(96, 104, 96, 104)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lightning_strike_10"]
+atlas = ExtResource("1_sheet")
+region = Rect2(192, 104, 96, 104)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lightning_strike_11"]
+atlas = ExtResource("1_sheet")
+region = Rect2(288, 104, 96, 104)
+filter_clip = true
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lightning_strike_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lightning_strike_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lightning_strike_2")
+}, {
+"duration": 1.025,
+"texture": SubResource("AtlasTexture_lightning_strike_3")
+}, {
+"duration": 1.05,
+"texture": SubResource("AtlasTexture_lightning_strike_4")
+}, {
+"duration": 1.1,
+"texture": SubResource("AtlasTexture_lightning_strike_5")
+}, {
+"duration": 1.15,
+"texture": SubResource("AtlasTexture_lightning_strike_6")
+}, {
+"duration": 1.25,
+"texture": SubResource("AtlasTexture_lightning_strike_7")
+}, {
+"duration": 1.375,
+"texture": SubResource("AtlasTexture_lightning_strike_8")
+}, {
+"duration": 1.525,
+"texture": SubResource("AtlasTexture_lightning_strike_9")
+}, {
+"duration": 1.725,
+"texture": SubResource("AtlasTexture_lightning_strike_10")
+}, {
+"duration": 4.225,
+"texture": SubResource("AtlasTexture_lightning_strike_11")
+}],
+"loop": false,
+"name": &"lightning-strike",
+"speed": 25.0
+}]

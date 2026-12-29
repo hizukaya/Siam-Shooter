@@ -1,0 +1,460 @@
+{
+  "version": 1,
+  "name": "pb_shadow_nova",
+  "width": 64,
+  "height": 64,
+  "palette": {
+    "W": "#f0d8ff",
+    "p": "#c08cff",
+    "v": "#7a3fd6",
+    "V": "#4a1f8f",
+    "k": "#24123d",
+    "K": "#120a1f"
+  },
+  "symbols": {
+    "mote-p": [
+      "p"
+    ],
+    "mote-v": [
+      "v"
+    ],
+    "void-mote": [
+      ".p.",
+      "pKp",
+      ".p."
+    ]
+  },
+  "anchor": [
+    32,
+    40
+  ],
+  "frames": [
+    {
+      "name": "area-0",
+      "duration": 100,
+      "points": {
+        "hit": [
+          32,
+          40
+        ]
+      },
+      "ops": [
+        {
+          "op": "grid",
+          "x": 24,
+          "y": 38,
+          "rows": [
+            "..vvvpvVVVVvpWv..",
+            ".WpvpVVkkVVpVVvv.",
+            "pvvpVkKKKKkVVVvvW",
+            "VpVKpVVVkkkVVvpWv",
+            "...VvpKVvvvpKVV.."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "area-2",
+      "duration": 100,
+      "ops": [
+        {
+          "op": "grid",
+          "x": 12,
+          "y": 31,
+          "rows": [
+            "..........KKK.............................",
+            ".........KpkVKK...........................",
+            ".........KVKKVpK..VVVVV...................",
+            ".........VVVVVVpK.............VV..........",
+            "......VV.KpvVVVVvvVVVKVVVVvvVV..VVV.......",
+            "...VVV..vvvVVKKkVVVVVVVVppppppVvvV.VV.....",
+            ".VvVVVvvVppVkKKKkVVkVVVVVVVVVVpKVVV..VV...",
+            "....vvVVpVVVkKKKKkkKkkkkVVVVVVVpK..VV.....",
+            "V..VV.KpVVVVkKKKKKKKKKKKkkkVVVVppKK.VV.Vv.",
+            "VV.vVVKpVVVVVkKKKKKKKKKKKkkkVVVppppvvp.VvV",
+            "V..vpvVpVVVVVkKKKKKKKKKKKKkkVVVppKVVvv..V.",
+            ".V..vVVppVVVVkkkkkkkkkkkkVVVpppKKVvpp.VV..",
+            ".....VVKKppppVVVVVVVVVVVpppppKK..VVV.VVV..",
+            ".......VpvvVVpVVVppKppKKKKKKKVVVV...V.....",
+            "...........vvVVVVVV.KK...VVvpv............",
+            ".........VVVV..............VVVV...........",
+            ".................VVvvvVVV................."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "area-4",
+      "duration": 102,
+      "ops": [
+        {
+          "op": "grid",
+          "x": 13,
+          "y": 15,
+          "rows": [
+            "..............KKK...........................",
+            ".............KpVpK..........................",
+            ".............KkKkpK.........................",
+            ".............KVKKVK.........................",
+            "..............KVKkpK........................",
+            "..............KVKKVK........................",
+            "............KKpkKKVK........................",
+            "...........KpVVKKkpK........................",
+            "..........KpVkKKKVK.........................",
+            ".........KVkKKKKVpK.........................",
+            "........KVkKKKkVpK..........................",
+            ".......KpVKKKkVpK...........................",
+            ".......KVkKKkVpK............................",
+            "......KpVkKKkVK.............................",
+            "......KpVKKKkpK.............................",
+            "......KpkKKKkpK.............................",
+            "......KpkKKKkVpK............................",
+            "......KpVKKKkVpK............................",
+            "......KpVkKKKkVpK...........................",
+            "......KpVkKvVvpppVVvVVvvvvpvK...............",
+            "......vWppVKKKkVppppppppppppkVVvV...........",
+            "...VpvVVVVkKKKkVkkkkkkVVVVVVKKVVvvvV........",
+            "..pvVVVVVVkKKKKkkkkkkkkkkkkKKkVVppVV........",
+            ".vvVVVVVVVkKKKKKKKKKKKkkkkKKKkVVppKKV.......",
+            "VV.KpVVVVkkkKKKKKKKKKKKKKKKKkVVVVVpppVv...V.",
+            "vvVKpVVVkkkkKKKKKKKKKKKKKKKKkVVVVVVVVpp....V",
+            "ppvVVVVkkkkkKKKKKKKKKKKKKKKkVVVVVVppVvp.....",
+            ".vvVpVVVVkVVkkkkkKKKKKKkKKKkVVVVppKVppV...V.",
+            "..pvVpVVVVVVVVVVVkkkkVVVkkkVVVppKKVvp....V..",
+            "....VvVVVppppVVVVVVVVVVVVVVVppKKVV..........",
+            "......vppvVVKKppppVppppppppVVvvvV...........",
+            "............VVvvvvVVVVVVVVVvV...............",
+            "............................................",
+            ".................VVVVVVV...................."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "area-6",
+      "duration": 105,
+      "ops": [
+        {
+          "op": "grid",
+          "x": 11,
+          "y": 4,
+          "rows": [
+            "...................KK......................",
+            "..............KKKKKVVK.....................",
+            "............KKpVVkkKKVK....................",
+            "...........KpVkKKKKKkpK....................",
+            "..........KpkKKKkVVpKK.....................",
+            "..........KVKKkVpKKK.......................",
+            "..........KVKKVKK..........................",
+            "..........KkKKVK...........................",
+            "..........KVKKVpKK.........................",
+            "..........KVKKKkVpK........................",
+            "..........KpkKKKKkVK.......................",
+            "...........KpVKKKKkVK......................",
+            "............KpVkKKKVpK.....................",
+            ".............KKVkKKkVK.....................",
+            "...............KVkKKVK.....................",
+            "..............KpVKKKVK.....................",
+            ".............KpVkKKkVK.....................",
+            "............KpVkKKKkVK......K..............",
+            "...........KpVkKKKKVpK.....KpK.............",
+            "..........KpVkKKKKkVK.....KkKVK............",
+            "..........KpVKKKKkVpK....KVKKVK............",
+            ".........KpVkKKKkVpK.....KkKVK.............",
+            ".........KpVKKKkVpK.....KpkKVK.............",
+            ".........KVkKKKkVK......KpkKkpK............",
+            "........KpVkKKKkVK......KpkKKVpKK..........",
+            "........KpVkKKKkVK.......KVKKKkVpK..KK.....",
+            "........KpkKKKKVpK.......KpkKKKkVpKKKVKK...",
+            "........KpkKKKKVVK........KVkKKKkVKKkKkpK..",
+            "........KpVKKKKkVpK........KVkKKKVpKKkKKVK.",
+            "....KKK.KpVkKKKvpWpvvvvvppvVKVkKKkVK.KkKkpK",
+            "...KVkpK.vpvvVVVVVKKKKKKKKVVVVVVVVVK.KpKKVK",
+            "...KVKvvpvVkKKKKkVpppVVVVVVpVkKKKVvvppVKKVK",
+            "...VpvVVVVVkKKKKKkkkkkkkkkkkkKKKKVVVVvpVKVK",
+            "..ppvVKKKkVVkKKKKkkKKkkkkkkkKKKKkVkkKKVVvpK",
+            ".vvVKpVKKKkkkKKKKKKKKKKKKkkKKKKkVkKKKKkVVV.",
+            "VV..KpVkKKKkkkKKKKKKKKKKKKKKKKKkVKKKkkVpVvv",
+            "vvV.KpVVkKkkkkKKKKKKKKKKKKKKKKKkVkKkVVVpvpW",
+            "ppvVVVVVVkkkkkkKKKKKKKKKKKKKKKkVVVVVVVVVvvv",
+            ".pvVppVVVVkkkkkkkKKKKKKKKKKKKkVVVVVppppvpp.",
+            "..ppvVpVVVVVVVVVVkkkkkkkkkkkkVVVVppKKVvpW..",
+            "....VVKpppppppVVVVVVVVVVVVVVVppppKK..VV....",
+            "......WppvVppppppppVVVpppppppppKKVVVV......",
+            ".........vpvvVKVVKKppKKKKKKVKVvppV.........",
+            "...............VpppvVVvVVVV................"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "area-8",
+      "duration": 54,
+      "ops": [
+        {
+          "op": "grid",
+          "x": 11,
+          "y": 3,
+          "rows": [
+            "................KKKK.......................",
+            "..............KKpVVpK......................",
+            ".............KVkKKKkK......................",
+            "............KVKKKKkVK......................",
+            "...........KVKKkVpKK.......................",
+            "...........KVKKVKK.........................",
+            "...........KkKkpK..........................",
+            "...........KkKkVK..........................",
+            "...........KVKKVpK.........................",
+            "...........KVKKKVVK........................",
+            "...........KpVKKKkVK.......................",
+            "............KpVKKKkpK.........KKK..........",
+            ".............KpVKKkVK........KpkVK.........",
+            "..............KVKKKVK........KVKkK.........",
+            "..............KpkKKkK........KpKKpK........",
+            "..............KVkKKVpK.......KpKKpK........",
+            ".............KpVKKKVK......KKpkKkpK........",
+            "............KpVkKKkVK.....KpVkKKVK.........",
+            "...K........KVkKKKkpK....KVkKKKkpK.........",
+            "..KpK......KpVkKKkVpK...KVkKKKVpK.....KK...",
+            ".KpKVK.....KVkKKKkVK...KpkKKkVpK.....KVVK..",
+            ".KpKVK....KpVkKKKVpK...KVKKkVKK.....KpKkK..",
+            "..KKkKK...KpVKKKkVK....KVKKkpK......KkKpK..",
+            "..KVKVpK..KVkKKKkVK....KVKKkVpKK...KpKkK...",
+            "..KVKKVK.KpVkKKKkVK....KVkKKkVVpK..KVKVK...",
+            "...KkKkK.KpVkKKKVpK....KpVKKKKkVVK.KVKVK...",
+            "...KVKkpKpVkKKKkVpK.....KpkKKKKkkVKKVKKVK..",
+            "...KVKkpKpVkKKKkVpK......KVkKKKKKVpKpkKkVK.",
+            "...KkKkpKpkKKKKkVK........KpVkKKKkVKKVKKkpK",
+            "..KpkKkpKVVKKKKkVK.........KpVkKKkVpKKkKKVK",
+            "..KVKKkpKVkKKKKVpWpvvvvvppvVpVkKKKVpKKVKKVK",
+            "..KVKKkpKvpvVVVVVVKKKKKKKKVVVVVVVVVpKpVKKkK",
+            "..KVKKvvvVVkKKKKkkVVVVVVVVVVVkKKKVvvpkkKKVK",
+            "...VpvVVkVVkKKKKkkkkkkkkkkkkkKKKKkVVVvpVkVK",
+            "..pvVkKKKkVkkKKKKkkKKkkkkkkkKKKKkVkKKKVVvK.",
+            ".vvVpVKKKKkkkKKKKKKKKKKKKkkKKKKkVkKKKKkVVV.",
+            "VV..KpVkKKKkkkKKKKKKKKKKKKKKKKKkVKKKkkVpVvv",
+            "vvV.KpVVkKkkkkKKKKKKKKKKKKKKKKKkVkKkVVVpvpW",
+            "ppvVVVVVVkkkkkkKKKKKKKKKKKKKKKkVVVVVVVVpVvv",
+            ".pvVppVVVVkkkkkkkKKKKKKKKKKKKkVVVVVppppvpp.",
+            "..pvvVpVVVVVVVVVVkkkkkkkkkkkkVVVVppKKVvpW..",
+            "....VVKpppppppVVVVVVVVVVVVVVVppppKK..VV....",
+            "......WppvVppppppppVVVpppppppppKKVVVV......",
+            ".........vpvvVKVVKKppKKKKKKKKVvppV.........",
+            "...............VvppvVVvVVVV................"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "area-9",
+      "duration": 115,
+      "ops": [
+        {
+          "op": "grid",
+          "x": 11,
+          "y": 2,
+          "rows": [
+            ".................K.........................",
+            "..............KKKpK........................",
+            ".............KpVkKVK.......................",
+            "............KpkKKKVK.......................",
+            "............KVKKkVK........................",
+            "...........KpkKkpK.........................",
+            "...........KpKKVK..........................",
+            "...........KpKKVK..........................",
+            "...........KpkKkpK.........................",
+            "...........KpkKKVpK........................",
+            "............KVKKKVpK.......................",
+            "............KpkKKkVK.......................",
+            ".............KpkKKkpK...........KK.........",
+            "..............KVKKkpK..........KVpK........",
+            "..............KVKKkpK.........KVKkK........",
+            ".............KpVKKkpK.........KVKkK........",
+            ".............KpkKKkpK......KKKpkKkK........",
+            ".............KVkKKkpK.....KpVVkKKVK........",
+            "............KpVKKKVpK....KVkKKKKVK.........",
+            "............KVkKKKVK....KVkKKKkVK..........",
+            "..K........KpVkKKkVK...KVkKKkVpK......KK...",
+            ".KpK.......KpkKKKkpK...KVKKkVKK......KpVK..",
+            "KpKVKK.....KpkKKKVpK..KpVKKVK........KkkK..",
+            ".KkKVpK....KVkKKKVpK..KpVKKkpKK......KKkK..",
+            ".KVKKKVK..KpVkKKkVpK...KVKKKkVpKK...KpKVK..",
+            "..KVKKkpK.KVkKKKkVpK...KVkKKKkVVpK..KVKVK..",
+            "...KpKKVKKpVkKKKkVK....KpVkKKKKkVpK.KVKVK..",
+            "....KkKVKpVkKKKKVpK.....KpVkKKKKkVpKKVKkpK.",
+            "...KpKKVKpVkKKKkVpK......KKVVkKKKkVKKVKKVK.",
+            "...KVKKVKVkKKKKkVK.........KpVkKKkVpKpKKkK.",
+            "..KpkKKVpVkKKKKkVK..........KVkKKkVpKpkKkpK",
+            "..KVKKkppVkKKKKVpWpvvvvvppvVpVkKKKVpKpkKKVK",
+            "..KVKKkppvpvVVVVVVKKKKKKKKVVVVVVVVVppVkKkVK",
+            "..KVKKvvvVVkKKKKkkVVVVVVVVVVkKKKKVvvpkKKkpK",
+            "...VpvVkVVVkKKKKkkkkkkkkkkkkKKKKKkVkVvpVVpK",
+            "..pvVKKKKkVkKKKKKkkKKkkkkkkkKKKKkVkKKKVVvK.",
+            ".vvVVkKKKKkkkKKKKKKKKKKKKkkKKKKkVkKKKkVVVV.",
+            "VV..KVkkKKKkkkKKKKKKKKKKKKKKKKKkVKKKkVVpVvv",
+            "vvV.KpVVkKkkkkKKKKKKKKKKKKKKKKKkVkKkVVVpvpW",
+            "vpvVVVVVVkkkkkkKKKKKKKKKKKKKKKkVVVVVVVVpVvv",
+            ".pvVppVVVVkkkkkkkKKKKKKKKKKKKkVVVVVppppvpp.",
+            "..pvvVpVVVVVVVVVVkkkkkkkkkkkkVVVVppKKVvpW..",
+            "....VVKpppppppVVVVVVVVVVVVVVVppppKK..VV....",
+            "......WpvvVppppppppVVVpppppppppKKVVVV......",
+            ".........vpvvKKVVKKppKKKKKKKKVvppV.........",
+            "...............VvppvVVvVVVV................"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "area-11",
+      "duration": 126,
+      "ops": [
+        {
+          "op": "grid",
+          "x": 11,
+          "y": 8,
+          "rows": [
+            "...............KK.........................",
+            "..............KppK........................",
+            ".............KpKkpK.......................",
+            ".............KpKKVK.......................",
+            "..............KkKkK.......................",
+            ".............KpKKkK.......................",
+            ".............KpkKkK..............K........",
+            ".............KVKKVK.............KpK.......",
+            ".............KVKKVK..........KKKVKVK......",
+            ".............KVKKVK.......KKKpVVKKVK......",
+            "............KpVKKVK......KpVkkKKKkK.......",
+            "............KpkKKVpK....KpkKKKKkVK........",
+            "............KpkKKkpK...KpVKKKVVKK.........",
+            "............KpkKKkVK...KVKKKVKK...........",
+            ".............KVKKkVK...KVKKVK.............",
+            ".KKKKKK.....KpVKKkVK...KkKKVKK............",
+            "KVKkVVpK....KpVKKKVK...KVKKkVpK...........",
+            "KpkKKKKVK...KVkKKkVK...KVKKKkVpKK.........",
+            ".KKKpVKKVK..KVKKKkVK...KpVKKKKkVpK........",
+            "....KKVKkKKKVkKKKkpK....KpVKKKKkVpK.......",
+            ".....KVKkKpVkKKKkVpK.....KpVkKKKkVK..KK...",
+            "....KpkKkpVkKKKKkVK.......KpVKKKkVpKKpVK..",
+            "...KVkKKVVVkKKKkVpK........KpVKKKkVKKVKK..",
+            "..KVkKKkpVkKKKkVpK.........KpVkKKkVKKkKpK.",
+            ".KpkKKkppVkKKKkVK..........KpVkKKkVKKkKVK.",
+            ".KVKKkpKpVkKKKkVpK........KpVkKKKkVKKkKVK.",
+            ".KVKKkpKpVkVVVVVVVVVVVKVVVVVVvVKKkVKKVKkpK",
+            ".KVKKkVVvvvVVKKKkVVVVVVVVVVVkKKKKVvVVkKKVK",
+            ".KpkKvVVVVVkKKKKKkkkkkkkkkkkKKKKkVVVVvKkpK",
+            "..KvvVKKKkVkKKKKKkkKKkkkkkkkKKKKVVkKKKVVK.",
+            "..vVVkKKKKkkkKKKKKKKKKKKKkkKKKKkVkKKKKVpV.",
+            "...KpVkkKKKkkkKKKKKKKKKKKKKKKKKkVKKKKkVpVV",
+            ".vV.KpVVkKkkkkKKKKKKKKKKKKKKKKKkVkKkVVVvvp",
+            "..vVVVVVVkkkkkkKKKKKKKKKKKKKKKkVVVVVVVVVvV",
+            "..vVVpVVVVkkkkkkkKKKKKKKKKKKKkVVVVVppVVvp.",
+            "...vvVpVVVVVVVVVVkkkkkkkkkkkkVVVVppKKVv...",
+            ".....VKVVppppVVVVVVVVVVVVVVVVVpppKK..V....",
+            ".......VvvVVVppppppVVVppppppppVVVVV.......",
+            "...........VvKKVVVVVpKKKKKKKKVvV..........",
+            "....................K....................."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "area-13",
+      "duration": 143,
+      "ops": [
+        {
+          "op": "grid",
+          "x": 13,
+          "y": 21,
+          "rows": [
+            "........................KK............",
+            ".......................KVVK...........",
+            "......................KpKKpK..........",
+            ".............KKK.......KkKkVK.........",
+            "...........KKVkpK......KpKKkVK........",
+            ".........KKpVKKVK.......KVKKkVK.......",
+            "........KpVkKKkpK........KVKKkpK......",
+            ".......KpVkKKkpK.........KVKKKVK......",
+            ".......KVkKKkVK..........KpkKKVK......",
+            "......KpVKKKVK...........KpkKKVpK.....",
+            "......KVkKKkpK...........KpVKKkpK.....",
+            "......KVkKKkVpK..........KpkKKkpK.....",
+            ".KK...KVkKKKkVpK........KpVkKKkVK.....",
+            "KpVKKKKVkKKKKkVvvVVVVVvVVpVKKKkpK.....",
+            "KVKkVVppVvvVKKkVppVppppppVKKVVkpK.....",
+            ".KkKKVVVVVKKKKKkVVVVVVVVVkKKKKVVvV....",
+            ".KpVVVVkVVkKKKKKkkkkkkkkVkKKKKVpK.V...",
+            "..VVVKKKkVkKKKKKKKKKKKkkkKKKKkVpKKK...",
+            "...KVkKKKkVkKKKKKKKKKKKKKKKKKkVppppKV.",
+            "..VKpVkKkVkkKKKKKKKKKKKKKKKKkVVppppVvv",
+            ".VvVpVVkVVVVkKKKKKKKKKKKKKKKkVVpppKVvV",
+            "..VVVppVVVVVVkkkkKKKKKKKKKKkVVpKKKVv..",
+            "...VVpppppVVVVVkkVVkkVVkkkkVVpK....V..",
+            ".....VvvVVppVVVVVppppppVVVVVpK........",
+            "........VvvVKpppKKKKKKKpppVvvVV.......",
+            ".............KKvvvVVVV.KKK............"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "area-15",
+      "duration": 164,
+      "ops": [
+        {
+          "op": "grid",
+          "x": 19,
+          "y": 33,
+          "rows": [
+            "......................K....",
+            ".....................KpK...",
+            "...................KKVKkK..",
+            ".........KVVKKK.VVVpVkKkK..",
+            "...V...KKppppppKKppVkKVV...",
+            ".VV...KpVVVVVVVVVVVkKKKVK..",
+            "....KKpVVVkKKKKKkVkKKKKVK..",
+            "...KppVVkkKKKKKKKkKKKKkVKVV",
+            "V...KKpVVkKKKKKKkKKKKKkVKVV",
+            ".VV...KppVVVVVVVVkKKKkVpV..",
+            "...VVV.KKKKKKKKpVkkkkVVpK..",
+            "...............KpVVVVVpK...",
+            "................KpppppK....",
+            ".................KKKKK....."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "area-17",
+      "duration": 192,
+      "ops": [
+        {
+          "op": "grid",
+          "x": 29,
+          "y": 39,
+          "rows": [
+            ".KKKKK.",
+            "KVKKKVK",
+            ".KKKKK."
+          ]
+        }
+      ]
+    }
+  ],
+  "animations": {
+    "area": {
+      "frames": [
+        "area-0",
+        "area-2",
+        "area-4",
+        "area-6",
+        "area-8",
+        "area-9",
+        "area-11",
+        "area-13",
+        "area-15",
+        "area-17"
+      ],
+      "loop": false
+    }
+  }
+}

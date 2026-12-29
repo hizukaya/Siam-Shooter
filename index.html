@@ -18,7 +18,7 @@
   <div id="loading-screen" class="overlay overlay-opaque">
     <div class="loading-box">
       <div class="thai-crest">ปทุมโลหิต: ล่าอสูรสยาม</div>
-      <div class="loading-sub">กำลังปลุกตาข่ายยันต์จตุรทิศและสมรภูมิทั้ง 5 บท...</div>
+      <div class="loading-sub">กำลังปลุกตาข่ายยันต์จตุรทิศและสมรภูมิทั้ง 12 บท...</div>
       <div class="progress-track">
         <div id="loading-bar" class="progress-fill" style="width: 35%"></div>
       </div>
@@ -29,23 +29,23 @@
   <!-- Redesigned Main Menu -->
   <div id="main-menu" class="overlay menu-overlay hidden">
     <div class="menu-panel">
-      <div class="game-badge">DARK THAI OCCULT ACTION • บทที่ ๑–๘</div>
+      <div class="game-badge">DARK THAI OCCULT COMIC ACTION • บทที่ ๑–๑๒</div>
       <h1 class="game-title">ปทุมโลหิต</h1>
       <p class="game-subtitle">ล่าอสูรสยาม • BLOOD LOTUS: SIAM</p>
-      <p class="game-hook">สุริยคราสสีเลือดปลดผนึกจตุรทิศ... รวมพลัง 4 มือปราบและ 12 ศาสตราฝ่า 8 สมรภูมิหยุดยั้ง ดร.เมฆา</p>
+      <p class="game-hook">สุริยคราสสีเลือดปลดผนึกจตุรทิศ... รวมพลัง 6 มือปราบและ 12 ศาสตราฝ่า 12 สมรภูมิแนวคอมมิกหยุดยั้ง ดร.เมฆา</p>
 
       <div class="menu-telemetry">
         <div class="tele-pill"><span>แต้มบุญสะสม</span><strong id="menu-merit">0</strong></div>
         <div class="tele-pill"><span>สถิติสูงสุด</span><strong id="menu-best-score">0</strong></div>
-        <div class="tele-pill"><span>นักปราบ</span><strong>4 สาย • 12 ศาสตรา</strong></div>
+        <div class="tele-pill"><span>นักปราบ</span><strong>6 สาย • 12 ศาสตรา</strong></div>
       </div>
 
       <div class="menu-buttons">
         <button id="btn-continue" class="btn btn-continue hidden">เล่นต่อภารกิจเดิม (ด่าน 1)</button>
-        <button id="btn-campaign" class="btn btn-primary btn-hero-cta">ออกล่าตามเนื้อเรื่อง (8 บท)</button>
+        <button id="btn-campaign" class="btn btn-primary btn-hero-cta">ออกล่าตามเนื้อเรื่อง Comic (12 บท)</button>
         <div class="menu-btn-triple">
           <button id="btn-survive" class="btn btn-secondary">เอาชีวิตรอด</button>
-          <button id="btn-bossrush" class="btn btn-secondary">Boss Rush (8)</button>
+          <button id="btn-bossrush" class="btn btn-secondary">Boss Rush (12)</button>
           <button id="btn-meta" class="btn btn-secondary">สมุดข่อย &amp; เครื่องราง</button>
         </div>
         <div class="menu-btn-triple">
@@ -88,6 +88,14 @@
             <img src="./assets/sprites/hero_singha.png" alt="จักรพล" />
             <div><strong>จักรพล</strong><span>3 โดรนกุมาร • เลเซอร์+หนุมาน</span></div>
           </button>
+          <button type="button" class="hero-pick-card" data-hero="hero_tiger">
+            <img src="./assets/sprites/hero_tiger.png" alt="เพชฌฆาตพยัคฆ์" />
+            <div><strong>เพชฌฆาตพยัคฆ์</strong><span>คริ+18% • กรงเล็บ+คลื่นเลือด</span></div>
+          </button>
+          <button type="button" class="hero-pick-card" data-hero="hero_buakaew">
+            <img src="./assets/sprites/hero_buakaew.png" alt="แม่หมอบัวแก้ว" />
+            <div><strong>แม่หมอบัวแก้ว</strong><span>แช่แข็ง • สายฟ้า+บงกชเหมันต์</span></div>
+          </button>
         </div>
       </div>
       <div class="form-group">
@@ -99,7 +107,7 @@
         </div>
       </div>
       <div class="form-group" id="stage-select-group">
-        <label>เลือกสมรภูมิเริ่มต้น (ด่าน 1 - 8)</label>
+        <label>เลือกสมรภูมิเริ่มต้น (ด่าน 1 - 12 • 4 องก์)</label>
         <div class="seg-group seg-grid-4" id="stage-group">
           <button type="button" class="seg-btn active" data-stage="0">1. วัดพายุ</button>
           <button type="button" class="seg-btn" data-stage="1">2. เยาวราช</button>
@@ -108,7 +116,11 @@
           <button type="button" class="seg-btn" data-stage="4">5. บึงบัว</button>
           <button type="button" class="seg-btn" data-stage="5">6. แล็บลับ</button>
           <button type="button" class="seg-btn" data-stage="6">7. สะพาน</button>
-          <button type="button" class="seg-btn" data-stage="7">8. มหาวิหาร</button>
+          <button type="button" class="seg-btn" data-stage="7">8. MRT ผี</button>
+          <button type="button" class="seg-btn" data-stage="8">9. ป่าช้าหุ่น</button>
+          <button type="button" class="seg-btn" data-stage="9">10. หอคอย</button>
+          <button type="button" class="seg-btn" data-stage="10">11. อุโมงค์</button>
+          <button type="button" class="seg-btn" data-stage="11">12. มหาวิหาร</button>
         </div>
       </div>
       <div class="form-group">
@@ -253,6 +265,12 @@
           <span>ลดแรงสั่นหน้าจอและแสงแฟลช</span>
         </label>
       </div>
+      <div class="form-group">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+          <input id="opt-post-shader" type="checkbox" checked style="width:auto;" />
+          <span>เปิด WebGL2 Post Shader (Fog/Shockwave/Heat Haze)</span>
+        </label>
+      </div>
       <div class="modal-actions">
         <button id="btn-options-close" class="btn btn-primary">บันทึกและปิด</button>
       </div>
@@ -328,6 +346,7 @@
         <div><span>งบประมาณคงเหลือ</span><strong id="res-money">0 ฿</strong></div>
       </div>
       <div class="modal-actions">
+        <button id="btn-res-card" class="btn btn-secondary">📸 บันทึกการ์ดสรุป (PNG)</button>
         <button id="btn-res-menu" class="btn btn-ghost">เมนูหลัก</button>
         <button id="btn-res-next" class="btn btn-primary">ด่านถัดไป</button>
       </div>
@@ -378,8 +397,10 @@
       <div class="hud-actions">
         <button id="hud-btn-shop" class="mini-btn" title="ร้านค้า (B)">ร้านค้า</button>
         <button id="hud-btn-light" class="mini-btn" title="ไฟฉาย (F)">ไฟฉาย</button>
+        <button id="hud-btn-mute" class="mini-btn" title="เปิด/ปิดเสียง">เสียง</button>
         <button id="hud-btn-pause" class="mini-btn" title="หยุดเกม (Esc)">พัก</button>
       </div>
+      <div id="hud-missions" class="hud-missions hidden"></div>
     </div>
 
     <div id="hud-toast" class="hud-toast hidden"></div>

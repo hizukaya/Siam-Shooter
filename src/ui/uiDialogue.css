@@ -770,3 +770,320 @@
     padding: 26px 18px 20px;
   }
 }
+
+/* ─────────── Dark-Anime Comic Book Story Mode (v2.5) ─────────── */
+.bls-dialogue-layer.comic-mode {
+  background: radial-gradient(circle at 50% 60%, rgba(28, 12, 22, 0.72), rgba(5, 4, 8, 0.90));
+  padding: 18px 20px 26px;
+}
+
+.bls-dialogue-layer.comic-mode.is-nonblocking {
+  background: none;
+  pointer-events: none;
+  padding-bottom: 84px;
+}
+
+.bls-comic-page {
+  width: min(1040px, 100%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.comic-header-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 14px;
+  background: #0d0a12;
+  border: 3px solid #facc15;
+  box-shadow: 5px 5px 0 #000;
+  transform: skewX(-6deg);
+}
+
+.comic-issue-badge {
+  background: #e11d48;
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  padding: 3px 10px;
+  border: 2px solid #000;
+}
+
+.comic-chap-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex: 1;
+}
+
+.comic-chap-title {
+  color: #fef08a;
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.comic-chap-loc {
+  color: #cbd5e1;
+  font-size: 0.82rem;
+}
+
+.comic-page-num {
+  font-weight: 800;
+  font-size: 0.78rem;
+  color: #09090b;
+  background: #facc15;
+  padding: 2px 10px;
+  border: 2px solid #000;
+}
+
+.comic-history-strip {
+  display: flex;
+  gap: 10px;
+  overflow: hidden;
+}
+
+.comic-mini-panel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: rgba(15, 12, 22, 0.94);
+  border: 2.5px solid #000;
+  border-left: 5px solid var(--mini-accent, #facc15);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.85);
+  opacity: 0.76;
+  max-height: 54px;
+}
+
+.comic-mini-img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.8));
+}
+
+.comic-mini-text {
+  font-size: 0.78rem;
+  color: #e2e8f0;
+  line-height: 1.25;
+}
+
+.comic-main-panel {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+  min-height: 228px;
+  padding: 16px 22px 18px;
+  background: linear-gradient(135deg, #1b1024 0%, #0e0a16 58%, #220b16 100%);
+  border: 4px solid #000;
+  outline: 3px solid var(--speaker-accent, #facc15);
+  box-shadow: 10px 10px 0 #000;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.comic-main-panel.side-right {
+  flex-direction: row-reverse;
+}
+
+.comic-main-panel.mood-angry {
+  background: linear-gradient(135deg, #2d0914 0%, #10060e 58%, #360c14 100%);
+  outline-color: #f43f5e;
+}
+
+.comic-halftone-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1.4px, transparent 1.5px);
+  background-size: 9px 9px;
+  opacity: 0.7;
+}
+
+.comic-speed-lines {
+  position: absolute;
+  inset: -40%;
+  pointer-events: none;
+  opacity: 0;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 255, 255, 0.09) 0deg 2deg,
+    transparent 2deg 9deg
+  );
+  transition: opacity 0.18s ease;
+}
+
+.comic-main-panel.mood-angry .comic-speed-lines {
+  opacity: 1;
+}
+
+.comic-portrait-wrap {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  flex-shrink: 0;
+  z-index: 2;
+  margin-bottom: -18px;
+  filter: drop-shadow(0 0 14px color-mix(in srgb, var(--speaker-accent, #facc15) 45%, transparent));
+}
+
+.comic-relight-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.comic-sfx-stamp {
+  position: absolute;
+  top: 10px;
+  right: 22px;
+  z-index: 5;
+  font-size: 1.9rem;
+  font-weight: 900;
+  color: #fde047;
+  -webkit-text-stroke: 2px #000;
+  text-shadow: 4px 4px 0 #e11d48, 7px 7px 0 #000;
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+
+.comic-main-panel.side-right .comic-sfx-stamp {
+  right: auto;
+  left: 22px;
+  transform: rotate(7deg);
+}
+
+.comic-bubble-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  z-index: 3;
+  min-width: 0;
+}
+
+.comic-speaker-tag {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 16px;
+  background: var(--speaker-accent, #facc15);
+  color: #09090b;
+  font-weight: 900;
+  font-size: 0.98rem;
+  border: 3px solid #000;
+  box-shadow: 4px 4px 0 #000;
+  transform: skewX(-10deg);
+}
+
+.comic-speech-bubble {
+  position: relative;
+  background: #fffdf5;
+  color: #111827;
+  border: 3.5px solid #000;
+  border-radius: 16px;
+  box-shadow: 6px 6px 0 #000;
+  padding: 14px 18px;
+  min-height: 82px;
+}
+
+.comic-speech-bubble.shout-bubble {
+  background: #fff1f2;
+  border-color: #000;
+  box-shadow: 6px 6px 0 #e11d48, 9px 9px 0 #000;
+}
+
+.comic-speech-text {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.55;
+  color: #0f172a;
+}
+
+.comic-choice-btn {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 9px 14px;
+  text-align: left;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #fff;
+  background: #18181b;
+  border: 2.5px solid #000;
+  border-left: 6px solid #facc15;
+  box-shadow: 4px 4px 0 #000;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.12s ease;
+}
+
+.comic-choice-btn:hover {
+  background: #9f1239;
+  transform: translate(-2px, -2px);
+}
+
+.comic-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.comic-progress {
+  font-size: 0.82rem;
+  color: #cbd5e1;
+  font-weight: 700;
+}
+
+.comic-btn {
+  padding: 6px 14px;
+  font-weight: 800;
+  font-size: 0.88rem;
+  border: 2.5px solid #000;
+  box-shadow: 3px 3px 0 #000;
+  cursor: pointer;
+}
+
+.comic-btn-skip {
+  background: #334155;
+  color: #f8fafc;
+}
+
+.comic-btn-next {
+  background: #facc15;
+  color: #09090b;
+}
+
+.panel-pop {
+  animation: comicPanelIn 0.22s cubic-bezier(0.2, 1.35, 0.4, 1);
+}
+
+.stamp-pop {
+  animation: comicStampPop 0.28s cubic-bezier(0.2, 1.6, 0.35, 1);
+}
+
+@keyframes comicPanelIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes comicStampPop {
+  from { opacity: 0; transform: scale(2.1) rotate(-18deg); }
+  to { opacity: 1; transform: scale(1) rotate(-8deg); }
+}
+
+@media (max-width: 720px) {
+  .comic-main-panel { flex-direction: column; align-items: center; padding: 12px; min-height: 180px; }
+  .comic-main-panel.side-right { flex-direction: column; }
+  .comic-portrait-wrap { width: 138px; height: 138px; margin-bottom: -10px; }
+  .comic-sfx-stamp { font-size: 1.35rem; }
+  .comic-speech-text { font-size: 0.94rem; }
+  .comic-history-strip { display: none; }
+}

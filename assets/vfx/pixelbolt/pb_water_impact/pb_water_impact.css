@@ -1,0 +1,22 @@
+/* Pixelbolt: atlas coordinates are pixels at the exported scale. */
+.pf-pb_water_impact {
+  display: inline-block;
+  width: 64px; height: 64px;
+  background-image: url("pb_water_impact.png");
+  background-repeat: no-repeat; image-rendering: pixelated;
+}
+.pf-pb_water_impact-impact { background-position: -0px -0px; animation: pf-pb_water_impact-impact 590ms steps(1, end) 1 forwards; }
+@keyframes pf-pb_water_impact-impact {
+  0% { background-position: -0px -0px; }
+  6.77966102% { background-position: -64px -0px; }
+  20.33898305% { background-position: -128px -0px; }
+  27.28813559% { background-position: -192px -0px; }
+  34.57627119% { background-position: -256px -0px; }
+  42.37288136% { background-position: -320px -0px; }
+  60.6779661% { background-position: -384px -0px; }
+  71.86440678% { background-position: -448px -0px; }
+  100% { background-position: -448px -0px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-pb_water_impact-impact { animation: none; }
+}

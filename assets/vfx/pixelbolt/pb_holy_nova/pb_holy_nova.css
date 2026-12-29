@@ -1,0 +1,24 @@
+/* Pixelbolt: atlas coordinates are pixels at the exported scale. */
+.pf-pb_holy_nova {
+  display: inline-block;
+  width: 64px; height: 64px;
+  background-image: url("pb_holy_nova.png");
+  background-repeat: no-repeat; image-rendering: pixelated;
+}
+.pf-pb_holy_nova-area { background-position: -0px -0px; animation: pf-pb_holy_nova-area 971ms steps(1, end) 1 forwards; }
+@keyframes pf-pb_holy_nova-area {
+  0% { background-position: -0px -0px; }
+  10.29866117% { background-position: -64px -0px; }
+  15.44799176% { background-position: -128px -0px; }
+  25.84963955% { background-position: -192px -0px; }
+  31.10195675% { background-position: -256px -0px; }
+  42.1215242% { background-position: -320px -0px; }
+  47.88877446% { background-position: -384px -0px; }
+  60.35015448% { background-position: -448px -0px; }
+  67.14727085% { background-position: -0px -64px; }
+  82.18331617% { background-position: -64px -64px; }
+  100% { background-position: -64px -64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-pb_holy_nova-area { animation: none; }
+}

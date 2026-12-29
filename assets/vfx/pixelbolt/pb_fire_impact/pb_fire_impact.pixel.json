@@ -1,0 +1,807 @@
+{
+  "version": 1,
+  "name": "pb_fire_impact",
+  "width": 64,
+  "height": 64,
+  "palette": {
+    "W": "#fffbe6",
+    "y": "#ffd34d",
+    "o": "#ff8a2b",
+    "r": "#d6402b",
+    "R": "#8f2a2e",
+    "s": "#b3a5ad",
+    "S": "#867882",
+    "k": "#5a4e5b",
+    "d": "#3b3140"
+  },
+  "symbols": {
+    "ember-big": [
+      "yW",
+      "oy"
+    ],
+    "ember": [
+      "y"
+    ],
+    "ember-dim": [
+      "o"
+    ],
+    "ember-end": [
+      "r"
+    ],
+    "ground-ring": [
+      ".............ddddddddddddddd.............",
+      "........ddddd...............ddddd........",
+      ".....ddd.........................ddd.....",
+      "...dd...............................dd...",
+      "..d...................................d..",
+      ".d.....................................d.",
+      ".d.....................................d.",
+      ".d.....................................d.",
+      "..d...................................d..",
+      "...dd...............................dd...",
+      ".....ddd.........................ddd.....",
+      "........ddddd...............ddddd........",
+      ".............ddddddddddddddd............."
+    ],
+    "feet-ring": [
+      ".d.......................d.",
+      ".d..d.................d..d.",
+      ".d..d...d.........d...d..d.",
+      "....d...ddddddddddd...d....",
+      "....dddd...........dddd....",
+      "..dd...................dd..",
+      ".d.......................d.",
+      ".d.......................d.",
+      ".d.......................d.",
+      "..dd...................dd..",
+      "....dddd...........dddd....",
+      "........ddddddddddd........"
+    ]
+  },
+  "anchor": [
+    32,
+    40
+  ],
+  "frames": [
+    {
+      "name": "impact-0",
+      "duration": 40,
+      "points": {
+        "hit": [
+          32,
+          40
+        ]
+      },
+      "ops": [
+        {
+          "op": "grid",
+          "x": 16,
+          "y": 24,
+          "rows": [
+            "................r................",
+            "................r................",
+            "................o................",
+            "................o................",
+            "................o................",
+            "...............ryr...............",
+            "...............ryr...............",
+            "...............oyo...............",
+            "...............oyo...............",
+            "...............oyo...............",
+            "..........r....yWy....r..........",
+            "...........oR.oyWyo.Ro...........",
+            "...........RyooyWyooyR...........",
+            "............oyyWWWyyo............",
+            "...........ooyWWWWWyoo...........",
+            ".....rroooyyyWWWWWWWyyyooorr.....",
+            "rroooyyyyyWWWWWWWWWWWWWyyyyyooorr",
+            ".....rroooyyyWWWWWWWyyyooorr.....",
+            "...........ooyWWWWWyoo...........",
+            "............oyyWWWyyo............",
+            "...........RyooyWyooyR...........",
+            "...........oR.oyWyo.Ro...........",
+            "..........r....yWy....r..........",
+            "...............oyo...............",
+            "...............oyo...............",
+            "...............oyo...............",
+            "...............ryr...............",
+            "...............ryr...............",
+            "................o................",
+            "................o................",
+            "................o................",
+            "................r................",
+            "................r................"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "impact-1",
+      "duration": 80,
+      "ops": [
+        {
+          "op": "grid",
+          "x": 21,
+          "y": 29,
+          "rows": [
+            "............RR........",
+            ".......RRRRRrrR.......",
+            ".......RRoorrrrRR.....",
+            ".......Roooorr.R......",
+            ".....rRRooyyor........",
+            "....ooroyyyyyo........",
+            "...RooryWWWWWyr...rR..",
+            "...yoryWWWWWWWyR.roy..",
+            "..rooyWWWWWWWWyoRrooR.",
+            ".RoooyWWWWWWWWyorRrrr.",
+            "RrrooyWWWWWWWWyyororo.",
+            "RrrooyWWWWWWWWyyooooy.",
+            "RRoooyWWWWWWWWyyoooor.",
+            "RRrroyyWyWWWWWyyoorrR.",
+            ".RRRRroyyyyyyyooorrrRR",
+            ".RRRRRRRroooooroorrrR.",
+            ".R..RorR.RrrrRrrorRR..",
+            "....rorrR.RRrrrroyr...",
+            ".....rrrr..rooooyo....",
+            ".......orRRrooyyR.....",
+            "..........RoooR......."
+          ]
+        },
+        {
+          "op": "stamp",
+          "symbol": "ember-big",
+          "x": 31,
+          "y": 39
+        },
+        {
+          "op": "stamp",
+          "symbol": "ember-big",
+          "x": 31,
+          "y": 39
+        },
+        {
+          "op": "stamp",
+          "symbol": "ember-big",
+          "x": 31,
+          "y": 39
+        },
+        {
+          "op": "stamp",
+          "symbol": "ember-big",
+          "x": 31,
+          "y": 39
+        },
+        {
+          "op": "stamp",
+          "symbol": "ember-big",
+          "x": 31,
+          "y": 39
+        },
+        {
+          "op": "stamp",
+          "symbol": "ember-big",
+          "x": 31,
+          "y": 39
+        },
+        {
+          "op": "stamp",
+          "symbol": "ember-big",
+          "x": 31,
+          "y": 39
+        },
+        {
+          "op": "stamp",
+          "symbol": "ember-big",
+          "x": 31,
+          "y": 39
+        },
+        {
+          "op": "stamp",
+          "symbol": "ember-big",
+          "x": 31,
+          "y": 39
+        }
+      ]
+    },
+    {
+      "name": "impact-3",
+      "duration": 41,
+      "ops": [
+        {
+          "op": "grid",
+          "x": 16,
+          "y": 21,
+          "rows": [
+            "..........R......................",
+            ".........RRR.....................",
+            "........RRRRR....................",
+            "........RRRRRRR..................",
+            "..........RRRRR..................",
+            "..........RRRRRRRRRRR............",
+            ".......R..RRRRRRRRRRRRR..........",
+            "......RRRRRrrRrrrRrrorRR.........",
+            "....RRrrRRrrrrrrrrooooR......RR..",
+            "...RrrrrrrrorrroooooooorR..RRRRR.",
+            "..RrrrrrrrrooooooooyyoooR..rrrRRR",
+            "..RrrrrrrooooooyoyyyyyoorRRrrrRRR",
+            ".RRRrroooooooyyyyyyyyyorrRRrrrrRR",
+            ".RR.RroooooooyyyyyyyyyooorrrrrrR.",
+            "RR..RrrrooooyyyWyWWyyooooooorrRR.",
+            "RR.RRrrooooooyyWWWWyooyyoooorR..R",
+            "R..RRrooooooyyWWWWWyooyyyyoorR...",
+            "..RRRrooooooyyyWWWWyyoyyyooorR...",
+            "..RRrrrooyoyyyyWWWyyoooooooorR..R",
+            "..RRrrrooyoyyyyWWWyyoorrrrrrR...R",
+            "R.RRrrooooooyyyyWyyyoorrrrrrR....",
+            "R.RrrrooooooyyyyyyyyyorrrrrRR....",
+            "..RRrrroooooyyyyyyyoorrrrrRRR....",
+            "..RRRrooooooyyyyyoyoorrrrRRRRR...",
+            "..RR.rooooooooooooorrrRrrRRRRR...",
+            "...R.RrrroooooooooorrRRRRRRRR....",
+            "...R..rrrroorrrrooooooRRRRR......",
+            "......RrrrrrrrrrrrrooorR.R.......",
+            "........RRrrrrRRrrrrrrrR.........",
+            "....R.....RrrR..RrrrRrrR.........",
+            ".....R..........RrrRRrrRR.RRR....",
+            ".....R..........RrrRRRRRRRRRR....",
+            "......R.........RRRRRRRRRRR......",
+            "..................RRRRRRRR.......",
+            "...................RRRRRR........",
+            "................RRRRRR..........."
+          ]
+        },
+        {
+          "op": "line",
+          "x": 32,
+          "y": 37,
+          "x2": 32,
+          "y2": 34,
+          "color": "o"
+        },
+        {
+          "op": "stamp",
+          "symbol": "ember-big",
+          "x": 31,
+          "y": 33
+        },
+        {
+          "op": "line",
+          "x": 29,
+          "y": 39,
+          "x2": 25,
+          "y2": 39,
+          "color": "o"
+        },
+        {
+          "op": "stamp",
+          "symbol": "ember",
+          "x": 25,
+          "y": 39
+        },
+        {
+          "op": "line",
+          "x": 34,
+          "y": 39,
+          "x2": 36,
+          "y2": 38,
+          "color": "o"
+        },
+        {
+          "op": "stamp",
+          "symbol": "ember-big",
+          "x": 35,
+          "y": 37
+        },
+        {
+          "op": "line",
+          "x": 30,
+          "y": 38,
+          "x2": 28,
+          "y2": 37,
+          "color": "o"
+        },
+        {
+          "op": "stamp",
+          "symbol": "ember",
+          "x": 28,
+          "y": 37
+        },
+        {
+          "op": "line",
+          "x": 30,
+          "y": 41,
+          "x2": 28,
+          "y2": 42,
+          "color": "o"
+        },
+        {
+          "op": "stamp",
+          "symbol": "ember-big",
+          "x": 27,
+          "y": 41
+        },
+        {
+          "op": "line",
+          "x": 29,
+          "y": 40,
+          "x2": 26,
+          "y2": 41,
+          "color": "o"
+        },
+        {
+          "op": "stamp",
+          "symbol": "ember-big",
+          "x": 25,
+          "y": 40
+        },
+        {
+          "op": "line",
+          "x": 29,
+          "y": 40,
+          "x2": 26,
+          "y2": 41,
+          "color": "o"
+        },
+        {
+          "op": "stamp",
+          "symbol": "ember",
+          "x": 26,
+          "y": 41
+        },
+        {
+          "op": "line",
+          "x": 35,
+          "y": 41,
+          "x2": 38,
+          "y2": 42,
+          "color": "o"
+        },
+        {
+          "op": "stamp",
+          "symbol": "ember",
+          "x": 38,
+          "y": 42
+        },
+        {
+          "op": "line",
+          "x": 33,
+          "y": 37,
+          "x2": 33,
+          "y2": 34,
+          "color": "o"
+        },
+        {
+          "op": "stamp",
+          "symbol": "ember-big",
+          "x": 32,
+          "y": 33
+        }
+      ]
+    },
+    {
+      "name": "impact-4",
+      "duration": 89,
+      "ops": [
+        {
+          "op": "grid",
+          "x": 15,
+          "y": 21,
+          "rows": [
+            "..........RRR......................",
+            "..........RRR......................",
+            ".........R.Rdd.....................",
+            "..........dsssd.....ddd.......dd...",
+            ".........dsssssd...dsssdd....dssd..",
+            ".......RRdsssskd...Rsssssd..dssskd.",
+            "......RRRdssskRRRRRrskssssd..dkkd..",
+            "....RRRRRRskkrRRRRRrrokkkd....dd...",
+            "..dRRRRrRRskkrrrsssoooorrR...RRRR..",
+            ".dsRRrrRRRrrrrrrsssooooorrR.RRRRR..",
+            "dssssrrrrrrrRrossskooooorrR.RrrRsR.",
+            "dssssrrrsssRroosskyyyooorrRRRRRsssd",
+            ".dkkksrrssssroosskyyyooorrrrrrRsskd",
+            "..dkkkrrssskroookkyyyorrooorrrRRRd.",
+            "...dkRrRskkrooyykkyyyorrooorrrRR...",
+            "....RRrrRRRrooyysskyyorroooorrR....",
+            ".....RrrRRroooyyskyyyorrroorrrR....",
+            ".....RrrrrooooyyyyyyyorrrorrrrR....",
+            ".....rrroooooooyyyyyyorRrrrrRRR....",
+            "...RRrrrrroooooyyyyyorR..RRRRR.....",
+            "...RRrRRRRrooooyyooorR.....RRR.....",
+            "...RrrRRRRRrooooooorR......RRR.....",
+            "....RrrrRRRrroooooorR..............",
+            ".....RrrrRrroooooorR...............",
+            "......rrrrrrrrrrrrrR...............",
+            "......RrrrrrrrrrrrrrRRR............",
+            "......RrRrrrrRRRRrrrrrrRR..........",
+            ".......RRRRRRRRRRRrrrrrr...........",
+            ".........RRRRRR.RRrrrRrRR..........",
+            "...........RRR...RrRRRRRR..........",
+            ".................RRRRRRRRR.........",
+            ".................RRRRRRRRR.........",
+            "..................RRRRRRRR........."
+          ]
+        },
+        {
+          "op": "line",
+          "x": 32,
+          "y": 34,
+          "x2": 33,
+          "y2": 32,
+          "color": "o"
+        },
+        {
+          "op": "stamp",
+          "symbol": "ember",
+          "x": 33,
+          "y": 32
+        },
+        {
+          "op": "line",
+          "x": 25,
+          "y": 39,
+          "x2": 22,
+          "y2": 39,
+          "color": "o"
+        },
+        {
+          "op": "stamp",
+          "symbol": "ember-dim",
+          "x": 22,
+          "y": 39
+        },
+        {
+          "op": "line",
+          "x": 36,
+          "y": 38,
+          "x2": 37,
+          "y2": 37,
+          "color": "o"
+        },
+        {
+          "op": "stamp",
+          "symbol": "ember",
+          "x": 37,
+          "y": 37
+        },
+        {
+          "op": "line",
+          "x": 28,
+          "y": 37,
+          "x2": 26,
+          "y2": 36,
+          "color": "o"
+        },
+        {
+          "op": "stamp",
+          "symbol": "ember-dim",
+          "x": 26,
+          "y": 36
+        },
+        {
+          "op": "line",
+          "x": 28,
+          "y": 42,
+          "x2": 26,
+          "y2": 44,
+          "color": "o"
+        },
+        {
+          "op": "stamp",
+          "symbol": "ember",
+          "x": 26,
+          "y": 44
+        },
+        {
+          "op": "line",
+          "x": 26,
+          "y": 41,
+          "x2": 23,
+          "y2": 41,
+          "color": "o"
+        },
+        {
+          "op": "stamp",
+          "symbol": "ember",
+          "x": 23,
+          "y": 41
+        },
+        {
+          "op": "line",
+          "x": 26,
+          "y": 41,
+          "x2": 24,
+          "y2": 41,
+          "color": "o"
+        },
+        {
+          "op": "stamp",
+          "symbol": "ember-dim",
+          "x": 24,
+          "y": 41
+        },
+        {
+          "op": "line",
+          "x": 38,
+          "y": 42,
+          "x2": 41,
+          "y2": 44,
+          "color": "o"
+        },
+        {
+          "op": "stamp",
+          "symbol": "ember-dim",
+          "x": 41,
+          "y": 44
+        },
+        {
+          "op": "line",
+          "x": 33,
+          "y": 34,
+          "x2": 34,
+          "y2": 32,
+          "color": "o"
+        },
+        {
+          "op": "stamp",
+          "symbol": "ember",
+          "x": 34,
+          "y": 32
+        }
+      ]
+    },
+    {
+      "name": "impact-6",
+      "duration": 50,
+      "ops": [
+        {
+          "op": "grid",
+          "x": 14,
+          "y": 20,
+          "rows": [
+            "...........ddddd......................",
+            "..........dsssssd....dddd....ddddd....",
+            ".........dsssssssd.ddssssdd.dsssssd...",
+            ".........dssssssssdssssssssdssssssd...",
+            "........dssssssSSksssssssssssssskkkd..",
+            "........dssssskkSSkssssskkkksskkkkkd..",
+            "..dddd.RRssskkkkSSSssskkkkkkkkkkkkd...",
+            ".dssssRRRssSkkkkSSSsskkkkkkkddkkkkd...",
+            "dssssssssssSkkkkSSSskkkkkkkR..dkkkdd..",
+            "dssssssssssSkkkSSSSkkkkkkkRR..dkkkkkd.",
+            "dsssssssssskkkSSSSSkkkkRRrRRR.Rssksssd",
+            "dssskSssssskkkkSSSkkkkRRRRRRRRRssskkkd",
+            "dkkkkkkkkkkkkkkSSkkkkkdRRRRrRRRsskkkkd",
+            ".dkkkkkkkkkkkkkkkkkkkkdRRRRRrRRkkkkkkd",
+            "..dkkkkkkkkkkkkkkkkkkkd.RRRRRRRRkkkkd.",
+            "...dkkkkkkkkkkkkkkkkkkd.RRRRRRRRRddd..",
+            "....dRRRkkkkRddkkkkkkd..RRRRRRRRR.....",
+            "......RRRRRRR..dkkkkd...RR.RRRR.R.....",
+            "......RRRRRRRR..dkkd....R...RR........",
+            "......RRRRRRRR...dd....R..............",
+            ".........RRRRRR........R..............",
+            "..........RRRRRRRRRRRRR...............",
+            "......R....RRrRRRRRRRR................",
+            ".....RRR..RRRRrRRRRRR.................",
+            "......RRRRRRRRRrrrRRR.................",
+            ".......RRRRRRRRRRRRRR.................",
+            ".......RRRRRRRRRRRRRR.................",
+            ".......RRRRRR.....RRRRRRRR............",
+            "...................RRRRRR.............",
+            "...................RRRR..R............",
+            "...................RR................."
+          ]
+        },
+        {
+          "op": "line",
+          "x": 33,
+          "y": 30,
+          "x2": 33,
+          "y2": 29,
+          "color": "o"
+        },
+        {
+          "op": "stamp",
+          "symbol": "ember-dim",
+          "x": 33,
+          "y": 29
+        },
+        {
+          "op": "line",
+          "x": 39,
+          "y": 36,
+          "x2": 40,
+          "y2": 36,
+          "color": "o"
+        },
+        {
+          "op": "stamp",
+          "symbol": "ember-end",
+          "x": 40,
+          "y": 36
+        },
+        {
+          "op": "line",
+          "x": 24,
+          "y": 45,
+          "x2": 22,
+          "y2": 47,
+          "color": "o"
+        },
+        {
+          "op": "stamp",
+          "symbol": "ember-end",
+          "x": 22,
+          "y": 47
+        },
+        {
+          "op": "line",
+          "x": 20,
+          "y": 42,
+          "x2": 17,
+          "y2": 43,
+          "color": "o"
+        },
+        {
+          "op": "stamp",
+          "symbol": "ember-end",
+          "x": 17,
+          "y": 43
+        },
+        {
+          "op": "line",
+          "x": 34,
+          "y": 30,
+          "x2": 35,
+          "y2": 29,
+          "color": "o"
+        },
+        {
+          "op": "stamp",
+          "symbol": "ember-dim",
+          "x": 35,
+          "y": 29
+        }
+      ]
+    },
+    {
+      "name": "impact-7",
+      "duration": 118,
+      "ops": [
+        {
+          "op": "grid",
+          "x": 14,
+          "y": 20,
+          "rows": [
+            "...........ddddd..............ddd.....",
+            "..........dsssssd...ddddd....dsssd....",
+            ".........dsssssssd.dsssssdd.dsssssd...",
+            ".........dssssssSkdssssssssdssssskd...",
+            "........dsssssskkkssssssssssssskkkkd..",
+            "...d....dsssskkkkSksssskkkkkkkkkkkkd..",
+            ".ddsdd..RssskkkkSSSsskkkkkkkkkkkkdd...",
+            "dsssssRRsssSkkkkSSSsskkkkkkRdddddkd...",
+            "dssssssssssSkkkSSSSskkkkkkkR...dkkdd..",
+            "dssssssssssSkkkSSSSkkkkkkdRR..dkssssd.",
+            "dssssSssssskkkSSSSkkkkkdd..RR.Rssssssd",
+            "dkkkkkksssskkkkSSkkkkkd....RRRRssskkkd",
+            "dkkkkkkkkkkkkkkSkkkkkkd.....RRRsskkkkd",
+            ".dkkkkkkkkkkkkkkkkkkkkd.....RRRkkkkkkd",
+            "..ddkkkkkkkkkkkkkkkkkkd.....RRRRkkkkd.",
+            "....ddkkkkkkkddkkkkkkkd......RRRdddd..",
+            "......dRRdddd.dkkkkkkd.......R........",
+            "......RRR......dkdkdd.................",
+            "........R.......d.d...................",
+            ".........R............................",
+            "......................................",
+            "......................................",
+            "...........R..........................",
+            "............RR........................",
+            "...........RRRRRR.....................",
+            "...............RRRR..................."
+          ]
+        },
+        {
+          "op": "line",
+          "x": 33,
+          "y": 29,
+          "x2": 33,
+          "y2": 28,
+          "color": "o"
+        },
+        {
+          "op": "stamp",
+          "symbol": "ember-end",
+          "x": 33,
+          "y": 28
+        },
+        {
+          "op": "line",
+          "x": 35,
+          "y": 29,
+          "x2": 35,
+          "y2": 28,
+          "color": "o"
+        },
+        {
+          "op": "stamp",
+          "symbol": "ember-end",
+          "x": 35,
+          "y": 28
+        }
+      ]
+    },
+    {
+      "name": "impact-9",
+      "duration": 73,
+      "ops": [
+        {
+          "op": "grid",
+          "x": 15,
+          "y": 20,
+          "rows": [
+            "...........dddd..............ddd....",
+            "..........dssssd...dddd.....dsssd...",
+            "..........dssssd..dssssd...dssssd...",
+            ".........dsssskd..dsssssd..dssskd...",
+            ".........dssskkd..dsssssd...dkkd....",
+            "..dd.....dsskkkd...dkkkkkd...dd.....",
+            ".dssd.....dkkkkdddd.dkkkd...........",
+            "dssssd..d.dkkkdksssd.ddd............",
+            "dssskkddsddddddsssssd..........dddd.",
+            ".dkkSssssssd..dssskkd.........dssssd",
+            "..ddkkssssssd..dkkkkd.........dssssd",
+            "...dkkksssskd..dkkkd..........dsskkd",
+            "...dkkkkkkkd...dskkd...........dkkkd",
+            "....dddddkd...dsskkd............ddd.",
+            ".........d.....dskkd................",
+            "................ddd................."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "impact-10",
+      "duration": 185,
+      "ops": [
+        {
+          "op": "grid",
+          "x": 15,
+          "y": 20,
+          "rows": [
+            "............dd...............dd.....",
+            "...........dssd....ddd......dssd....",
+            "..........dssssd..dsssd....dssskd...",
+            "..........dsssd...dsssdd....ddkd....",
+            "..........dsskd....dkkssd.....d.....",
+            "..dd......dskkd.....ddkkd...........",
+            ".dssd......dkkd.dd....dd............",
+            "dsssd.......dd.dssd.................",
+            ".dkdddd.ddd....dsssd............dd..",
+            "..ddkssdsssd...dsskd...........dssd.",
+            "...dsssssssd....dkd............dsssd",
+            "....dkddskkd....dkd............dskkd",
+            ".....d..ddd....dsskd............ddd.",
+            "...............dssd.................",
+            "................dd.................."
+          ]
+        }
+      ]
+    }
+  ],
+  "animations": {
+    "impact": {
+      "frames": [
+        "impact-0",
+        "impact-1",
+        "impact-3",
+        "impact-4",
+        "impact-6",
+        "impact-7",
+        "impact-9",
+        "impact-10"
+      ],
+      "loop": false
+    }
+  }
+}

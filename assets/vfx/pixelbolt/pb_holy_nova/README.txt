@@ -1,0 +1,28 @@
+pb_holy_nova — Pixelbolt export
+
+pb_holy_nova.png: transparent RGBA sprite sheet
+pb_holy_nova.atlas.json: TexturePacker-style frames, named animation sequences and Aseprite-style frame tags
+pb_holy_nova.tres: Godot 4 SpriteFrames; it finds pb_holy_nova.png in its own folder, so keep the two together
+pb_holy_nova.css: CSS classes with per-frame timing
+frames/: individual PNGs
+animations/: animated PNGs (APNG)
+pb_holy_nova.pixel.json: editable source
+player.js: dependency-free Canvas player
+preview.html: open directly in a browser, or serve this folder
+
+Canvas: import { SpritePlayer } from './player.js';
+const player = await SpritePlayer.load(canvas, './pb_holy_nova.atlas.json');
+player.play('area');
+
+Godot 4: copy pb_holy_nova.png and pb_holy_nova.tres into one folder of your project, give an AnimatedSprite2D the Sprite Frames pb_holy_nova.tres and play("area"). Set the node's Texture Filter to Nearest for crisp pixels.
+
+CSS: <link rel="stylesheet" href="pb_holy_nova.css">
+<span class="pf-pb_holy_nova pf-pb_holy_nova-area"></span>
+
+Phaser: in preload(), this.load.atlas('pb_holy_nova', 'pb_holy_nova.png', 'pb_holy_nova.atlas.json');
+In create(), this.add.sprite(0, 0, 'pb_holy_nova', 'area-0');
+
+Timing:
+area: 10 frames of 50 to 173 ms, 971 ms in all, plays once
+
+Godot: pb_holy_nova.tres: the frame times of animation area share no step of 9 ms or more, so Godot gets fractional frame durations, kept as 32-bit floats: each frame plays within a ten-millionth of its length. Frame times in multiples of 10 ms are exact.

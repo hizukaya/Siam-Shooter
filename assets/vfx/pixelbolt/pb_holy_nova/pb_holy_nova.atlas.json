@@ -1,0 +1,378 @@
+{
+  "frames": {
+    "area-0": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "duration": 100,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "anchorPx": {
+        "x": 32,
+        "y": 40
+      }
+    },
+    "area-2": {
+      "frame": {
+        "x": 64,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "duration": 50,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "anchorPx": {
+        "x": 32,
+        "y": 40
+      }
+    },
+    "area-3": {
+      "frame": {
+        "x": 128,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "duration": 101,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "anchorPx": {
+        "x": 32,
+        "y": 40
+      },
+      "points": {
+        "hit": {
+          "x": 32,
+          "y": 40
+        }
+      }
+    },
+    "area-5": {
+      "frame": {
+        "x": 192,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "duration": 51,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "anchorPx": {
+        "x": 32,
+        "y": 40
+      }
+    },
+    "area-6": {
+      "frame": {
+        "x": 256,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "duration": 107,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "anchorPx": {
+        "x": 32,
+        "y": 40
+      }
+    },
+    "area-8": {
+      "frame": {
+        "x": 320,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "duration": 56,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "anchorPx": {
+        "x": 32,
+        "y": 40
+      }
+    },
+    "area-9": {
+      "frame": {
+        "x": 384,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "duration": 121,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "anchorPx": {
+        "x": 32,
+        "y": 40
+      }
+    },
+    "area-11": {
+      "frame": {
+        "x": 448,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "duration": 66,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "anchorPx": {
+        "x": 32,
+        "y": 40
+      }
+    },
+    "area-12": {
+      "frame": {
+        "x": 0,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "duration": 146,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "anchorPx": {
+        "x": 32,
+        "y": 40
+      }
+    },
+    "area-14": {
+      "frame": {
+        "x": 64,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "sourceSize": {
+        "w": 64,
+        "h": 64
+      },
+      "duration": 173,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "anchor": {
+        "x": 0.5,
+        "y": 0.625
+      },
+      "anchorPx": {
+        "x": 32,
+        "y": 40
+      }
+    }
+  },
+  "animations": {
+    "area": {
+      "frames": [
+        "area-0",
+        "area-2",
+        "area-3",
+        "area-5",
+        "area-6",
+        "area-8",
+        "area-9",
+        "area-11",
+        "area-12",
+        "area-14"
+      ],
+      "loop": false,
+      "duration": 971
+    }
+  },
+  "meta": {
+    "app": "Pixelbolt",
+    "version": "1",
+    "image": "pb_holy_nova.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 512,
+      "h": 128
+    },
+    "scale": "1",
+    "frameTags": [
+      {
+        "name": "area",
+        "from": 0,
+        "to": 9,
+        "direction": "forward",
+        "loop": false
+      }
+    ]
+  }
+}

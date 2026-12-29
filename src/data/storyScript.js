@@ -11,6 +11,8 @@ export const PORTRAIT_SPRITE_MAP = Object.freeze({
   portrait_naree: 'hero_naree',
   portrait_khongkha: 'npc_monk',
   portrait_chakraphon: 'hero_singha',
+  portrait_tiger: 'hero_tiger',
+  portrait_buakaew: 'hero_buakaew',
   portrait_mekha: 'blood_lotus_deity',
   portrait_phitakhon: 'phi_ta_khon',
   portrait_songthaew: 'possessed_vehicle',
@@ -54,6 +56,22 @@ export const SPEAKERS = Object.freeze({
     portrait: 'portrait_chakraphon',
     spriteKey: 'hero_singha',
     accentColor: '#3ad6ff',
+    side: 'left',
+  },
+  tiger_executioner: {
+    id: 'tiger_executioner',
+    name: 'เพชฌฆาตพยัคฆ์',
+    portrait: 'portrait_tiger',
+    spriteKey: 'hero_tiger',
+    accentColor: '#fb7185',
+    side: 'left',
+  },
+  buakaew_mage: {
+    id: 'buakaew_mage',
+    name: 'แม่หมอบัวแก้ว',
+    portrait: 'portrait_buakaew',
+    spriteKey: 'hero_buakaew',
+    accentColor: '#67e8f9',
     side: 'left',
   },
   dr_mekha: {
@@ -292,17 +310,114 @@ export const CHAPTERS = [
   {
     index: 8,
     act: 3,
+    stageKey: 'mrt_ghost_line',
+    title: 'บทที่ 8: ชานชาลาเที่ยงคืน',
+    location: 'สถานีรถไฟใต้ดินร้าง',
+    summary: 'ไฟฉุกเฉินใต้ดินกะพริบถี่ เสียงหวูดรถไฟขบวนผีสิงดังสะท้อนจากอุโมงค์มืดมิด!',
+    intro: [
+      { speaker: 'tiger_executioner', mood: 'angry', sfxStamp: 'ครืนนน!!', text: 'ได้ยินเสียงรางสั่นมั้ย?! ขบวนนี้ไม่มีคนขับ... มีแต่ดวงวิญญาณอัดแน่นอยู่เต็มตู้!' },
+      { speaker: 'chakraphon', mood: 'neutral', sfxStamp: 'ตึ๊ด-ตึ๊ด!', text: 'สัญญาณกล้อง CCTV ดับไปหมดแล้วครับ เหลือแค่เซิร์ฟเวอร์ลับของเมฆาที่ปลายอุโมงค์!' },
+      {
+        speaker: 'buakaew_mage',
+        mood: 'neutral',
+        text: 'ยืนชิดเสาฝั่งเหนือ-ใต้ไว้นะคะ ถ้ารถไฟผีสิงพุ่งมา ให้รีบพุ่งหลบขึ้นชานชาลาทันที!',
+        choices: [
+          { label: '⚡ ปรับวงจรไฟฉุกเฉิน (+20% คริ & +300 ฿)', effect: { critBuff: 0.2, money: 300 }, reply: 'ไฟฉุกเฉินสว่างวาบ เผยเงาผีทั้งสถานี!' },
+          { label: '🛡️ กางยันต์กันแรงกระแทก (+60 เกราะ)', effect: { armor: 60 }, reply: 'ไม่มีรถผีสิงขบวนไหนชนเราทะลุได้!' },
+        ],
+      },
+    ],
+    preBoss: [
+      { speaker: 'haunted_songthaew', mood: 'angry', sfxStamp: 'ปรี๊นนนน!!', text: 'สายสุดท้ายลงใต้ดิน... ไม่มีใครรอดออกไปได้หรอก!!' },
+    ],
+  },
+  {
+    index: 9,
+    act: 3,
+    stageKey: 'puppet_graveyard',
+    title: 'บทที่ 9: ด้ายดำชักใย',
+    location: 'ป่าช้าหุ่นพยนต์',
+    summary: 'หุ่นพยนต์นับร้อยขยับแขนขาตามจังหวะดนตรีปี่พาทย์ต้องสาปใต้แสงจันทร์สีม่วง!',
+    intro: [
+      { speaker: 'shaman_naree', mood: 'angry', sfxStamp: 'พรึ่บ!!', text: 'อย่าปล่อยให้สายสิญจน์ดำพวกนั้นแตะตัวได้ มันจะดึงร่างเราไปเป็นหุ่นเชิด!' },
+      { speaker: 'buakaew_mage', mood: 'neutral', sfxStamp: 'วูบ...', text: 'ใช้ไฟฉายส่องหาผีอำเงามืดนะคะ พวกมันซ่อนตัวอยู่ในหมอกสีม่วงรอบสุสาน!' },
+      {
+        speaker: 'maha_khongkha',
+        mood: 'neutral',
+        text: 'จงตัดสายใยกรรมที่ตรึงวิญญาณเหล่านั้นไว้ แล้วนำทางพวกมันกลับสู่สุคติ',
+        choices: [
+          { label: '❄️ ปลุกบงกชเหมันต์ (+25% ดาเมจ & +40 HP)', effect: { dmgBuff: 0.25, heal: 40 }, reply: 'ความเย็นแห่งสติจะแช่แข็งสายใยอาฆาต!' },
+          { label: '💣 ยัดประทัดตัดเส้นด้าย (+3 ประทัด)', effect: { dynamite: 3 }, reply: 'เสียงประทัดจะฉีกป่าช้าให้กระจุย!' },
+        ],
+      },
+    ],
+    preBoss: [
+      { speaker: 'cyber_phi_ta_khon', mood: 'angry', sfxStamp: 'ฮ่าาา!!', text: 'ดูหุ่นเชิดพวกนี้สิ! พวกเจ้าก็เป็นแค่ตุ๊กตาในละครของดร.เมฆาเท่านั้น!' },
+    ],
+  },
+  {
+    index: 10,
+    act: 4,
+    stageKey: 'signal_spire',
+    title: 'บทที่ 10: หอคอยร้อยพันโวลต์',
+    location: 'หอคอยโทรคมนาคมอาคม',
+    summary: 'ลมกรดพัดกระหน่ำเหนือดาดฟ้ากรุงเทพฯ สายฟ้าสีฟ้าแลบแปลบปลาบจากเสาส่งสัญญาณ!',
+    intro: [
+      { speaker: 'chakraphon', mood: 'angry', sfxStamp: 'เปรี้ยง!!', text: 'นั่นมันจุดกระจายคลื่นบัวโลหิตหลัก! ถ้าไม่ปิดเสานี้ คนทั้งกรุงเทพฯ จะถูกสะกดพร้อมกัน!' },
+      { speaker: 'tiger_executioner', mood: 'angry', sfxStamp: 'ฉัวะ!!', text: 'งั้นก็ฝ่าพายุขึ้นไปฟันมันให้ขาดเป็นสองท่อนเลย!' },
+      {
+        speaker: 'captain_siam',
+        mood: 'neutral',
+        text: 'ระวังเปรตเสาโทรเลข มันแจกเกราะให้ฝูงผีทั้งดาดฟ้า ล็อกเป้าที่มันก่อน!',
+        choices: [
+          { label: '⚡ ชาร์จสายล่อฟ้า (+100% เกจ [Q])', effect: { guardian: 100 }, reply: 'พลังอัญเชิญเต็มเปี่ยมพร้อมระเบิดดาดฟ้า!' },
+          { label: '🔫 เติมคลังกระสุนฉุกเฉิน (+50% กระสุน)', effect: { refillAmmo: true }, reply: 'ไม่มีเวลาพักแล้ว บุกขึ้นยอดเสาเลย!' },
+        ],
+      },
+    ],
+    preBoss: [
+      { speaker: 'dr_mekha', mood: 'angry', sfxStamp: 'ซ่าาา!!', text: 'คลื่นความถี่ 99.9% แล้ว... ไม่มีใครหยุดการอัปโหลดวิญญาณของพระนครได้อีก!' },
+    ],
+  },
+  {
+    index: 11,
+    act: 4,
+    stageKey: 'sewer_sanctum',
+    title: 'บทที่ 11: ทางลับใต้อเวจี',
+    location: 'อุโมงค์น้ำเสียอเวจี',
+    summary: 'เส้นเลือดใหญ่ใต้แท่นบูชา ที่หล่อเลี้ยงรากบัวโลหิตด้วยหมอกพิษและน้ำเสียอาคม!',
+    intro: [
+      { speaker: 'shaman_naree', mood: 'hurt', sfxStamp: 'ฟู่...', text: 'กลิ่นกำมะถันแรงมาก... แค่ประกายไฟเล็กๆ เดียวทั้งอุโมงค์นี้จะลุกเป็นนรก!' },
+      { speaker: 'buakaew_mage', mood: 'neutral', sfxStamp: 'ซ่า...', text: 'นั่นแหละค่ะจุดอ่อนของมัน ใช้กระทะน้ำมนต์หรือประทัดมังกรจุดระเบิดหมอกพิษให้ราบ!' },
+      {
+        speaker: 'tiger_executioner',
+        mood: 'angry',
+        text: 'ผ่านประตูนี้ไปก็จะถึงวิหารบัวโลหิตแล้ว... ปิดบัญชีกันคืนนี้แหละ!',
+        choices: [
+          { label: '🔥 เติมดินระเบิดเพลิง (+3 ประทัด & +25% ดาเมจ)', effect: { dynamite: 3, dmgBuff: 0.25 }, reply: 'เตรียมเผารากบัวให้เหลือแต่เถ้า!' },
+          { label: '🙏 สวดคุ้มกายสุดท้าย (+70 เกราะ & +50 HP)', effect: { armor: 70, heal: 50 }, reply: 'กายใจพร้อมเข้าสู่ศึกตัดสิน!' },
+        ],
+      },
+    ],
+    preBoss: [
+      { speaker: 'colossal_pret', mood: 'angry', sfxStamp: 'โฮกกก!!', text: 'ห้ามผ่าน!! รากบัวแห่งนายท่านต้องไม่ดับสูญ!!' },
+    ],
+  },
+  {
+    index: 12,
+    act: 4,
     stageKey: 'blood_sanctum',
-    title: 'บทที่ 8: สุริยคราสเต็มดวง',
+    title: 'บทที่ 12: สุริยคราสเต็มดวง',
     location: 'วิหารบัวโลหิต',
     summary: 'ท้องฟ้ามืดสนิทเหลือเพียงวงแหวนสุริยคราสสีเลือด ลำแสงไฟฉายและอักขระยันต์คือแสงสว่างเดียวที่หลงเหลือ',
     intro: [
-      { speaker: 'captain_siam', text: 'นารี หลวงพี่ จักรพล... ไม่ว่าคืนนี้จะจบลงยังไง ขอบใจที่เดินมาด้วยกันจนถึงตรงนี้' },
+      { speaker: 'captain_siam', sfxStamp: 'ครืน...', text: 'ทุกคน... ไม่ว่าคืนนี้จะจบลงยังไง ขอบใจที่เดินมาด้วยกันจนถึงตรงนี้' },
       { speaker: 'shaman_naree', text: 'เก็บคำลาไว้พูดตอนฟ้าสางเถอะพี่ ฉันยังไม่อยากเป็นวิญญาณเฝ้าวิหารนี่คนเดียวหรอกนะ' },
-      { speaker: 'maha_khongkha', text: 'จิตนิ่ง สติตั้งมั่น... กงล้อกรรมมาถึงจุดสิ้นสุดแล้ว' },
+      { speaker: 'buakaew_mage', text: 'ลมหายใจของพระนครอยู่ในมือพวกเราแล้ว... ปิดผนึกบัวโลหิตกันค่ะ!' },
       {
         speaker: 'chakraphon',
-        text: 'โดรนกุมารทองชาร์จเต็ม 100% พร้อมลุยรอบสุดท้ายแล้วครับ!',
+        sfxStamp: 'ตึง!!',
+        text: 'โดรนกุมารทองชาร์จเต็ม 100% พร้อมลุยศึกตัดสินสุดท้ายแล้วครับ!',
         choices: [
           { label: '🔱 ปลุกญาณสมบูรณ์ (+100% เกจ [Q] & +100 เกราะ)', effect: { guardian: 100, armor: 100 }, reply: 'แสงทองแห่งมหาราชส่องทะลุความมืด 80% แล้ว!' },
           { label: '🩸 สาบานด้วยโลหิตมือปราบ (+35% ดาเมจตลอดศึก)', effect: { dmgBuff: 0.35 }, reply: 'เข้ามาเลย! ให้ตำนานสำนักเราตัดสินกันที่นี่!' },

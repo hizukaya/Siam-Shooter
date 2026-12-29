@@ -140,6 +140,77 @@ export function buildAllProceduralTextures(scene) {
     }
   });
 
+  // Stage 8: Abandoned MRT Ghost Subway Station (Ceramic Tiles + Yellow Warning Edge + Rails)
+  makeTex(scene, 'floor_mrt_ghost_line', 512, 512, (c, w, h) => {
+    c.fillStyle = '#10161c'; c.fillRect(0, 0, w, h);
+    drawNoiseSpecks(c, w, h, 240, 808, ['30,45,58', '8,18,24', '34,211,238'], 0.11);
+    for (let y = 0; y < h; y += 64) {
+      for (let x = 0; x < w; x += 64) {
+        c.strokeStyle = 'rgba(15,23,42,0.72)'; c.lineWidth = 2;
+        c.strokeRect(x + 1, y + 1, 62, 62);
+      }
+    }
+    // Yellow tactile subway platform warning strip + dim steel rail tracks
+    c.fillStyle = 'rgba(250,204,21,0.26)';
+    c.fillRect(0, 210, w, 16);
+    c.fillStyle = 'rgba(10,14,20,0.88)';
+    c.fillRect(0, 226, w, 100);
+    c.strokeStyle = 'rgba(148,163,184,0.34)'; c.lineWidth = 5;
+    c.beginPath(); c.moveTo(0, 248); c.lineTo(w, 248); c.moveTo(0, 304); c.lineTo(w, 304); c.stroke();
+    for (let x = 12; x < w; x += 48) {
+      c.fillStyle = 'rgba(51,65,85,0.45)'; c.fillRect(x, 236, 12, 80);
+    }
+  });
+
+  // Stage 9: Puppeteer Graveyard (Cracked Ash Soil + Faded Spirit Talismans)
+  makeTex(scene, 'floor_puppet_graveyard', 512, 512, (c, w, h) => {
+    c.fillStyle = '#141019'; c.fillRect(0, 0, w, h);
+    drawNoiseSpecks(c, w, h, 300, 909, ['48,32,62', '24,18,30', '168,85,247', '120,113,108'], 0.13);
+    c.strokeStyle = 'rgba(168,85,247,0.12)'; c.lineWidth = 2;
+    for (const [cx, cy] of [[128, 128], [384, 384]]) {
+      c.beginPath(); c.arc(cx, cy, 42, 0, Math.PI * 2); c.stroke();
+      c.beginPath(); c.moveTo(cx - 28, cy); c.lineTo(cx + 28, cy); c.moveTo(cx, cy - 28); c.lineTo(cx, cy + 28); c.stroke();
+    }
+    // Scattered torn yellow spirit paper slips
+    for (let i = 0; i < 6; i++) {
+      c.save();
+      c.translate((i * 89 + 40) % 460, (i * 137 + 50) % 460);
+      c.rotate(i * 0.6);
+      c.fillStyle = 'rgba(250,204,21,0.18)'; c.fillRect(-10, -4, 20, 8);
+      c.restore();
+    }
+  });
+
+  // Stage 10: Signal Spire Rooftop (Diamond-Plate Steel + High-Voltage Cyan Lines)
+  makeTex(scene, 'floor_signal_spire', 512, 512, (c, w, h) => {
+    c.fillStyle = '#0c1220'; c.fillRect(0, 0, w, h);
+    drawNoiseSpecks(c, w, h, 240, 1010, ['30,58,96', '15,23,42', '56,189,248', '250,204,21'], 0.12);
+    c.strokeStyle = 'rgba(56,189,248,0.18)'; c.lineWidth = 2;
+    for (let i = 0; i <= w; i += 128) {
+      c.beginPath(); c.moveTo(i, 0); c.lineTo(i, h); c.stroke();
+      c.beginPath(); c.moveTo(0, i); c.lineTo(w, i); c.stroke();
+    }
+    c.strokeStyle = 'rgba(250,204,21,0.22)'; c.lineWidth = 3;
+    c.strokeRect(24, 24, w - 48, h - 48);
+    c.strokeStyle = 'rgba(56,189,248,0.25)'; c.lineWidth = 2;
+    c.beginPath(); c.arc(256, 256, 110, 0, Math.PI * 2); c.stroke();
+  });
+
+  // Stage 11: Subterranean Sewer Sanctum (Mossy Brick + Toxic Green Drainage Channels)
+  makeTex(scene, 'floor_sewer_sanctum', 512, 512, (c, w, h) => {
+    c.fillStyle = '#0b120e'; c.fillRect(0, 0, w, h);
+    drawNoiseSpecks(c, w, h, 280, 1111, ['22,52,32', '10,20,14', '34,197,94', '74,222,128'], 0.14);
+    for (let y = 0; y < h; y += 64) {
+      for (let x = 0; x < w; x += 96) {
+        c.strokeStyle = 'rgba(15,28,20,0.78)'; c.lineWidth = 2.5;
+        c.strokeRect(x + (y % 128 === 0 ? 0 : 48), y, 96, 64);
+      }
+    }
+    const g = c.createLinearGradient(0, 190, 0, 322);
+    g.addColorStop(0, 'rgba(34,197,94,0)'); g.addColorStop(0.5, 'rgba(34,197,94,0.22)'); g.addColorStop(1, 'rgba(34,197,94,0)');
+    c.fillStyle = g; c.fillRect(0, 190, w, 132);
+  });
+
   makeTex(scene, 'oil_spill', 180, 140, (c, w, h) => {
     const g = c.createRadialGradient(w / 2, h / 2, 12, w / 2, h / 2, w / 2);
     g.addColorStop(0, 'rgba(12,10,16,0.94)');
