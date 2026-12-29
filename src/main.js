@@ -52,7 +52,9 @@ async function bootstrap() {
     },
     triggerDash() { getPlayScene()?.triggerDashFromUI?.(); },
     triggerDynamite() { getPlayScene()?.triggerDynamiteFromUI?.(); },
-    triggerGuardian() { getPlayScene()?.triggerGuardianFromUI?.(); }
+    triggerGuardian() { getPlayScene()?.triggerGuardianFromUI?.(); },
+    getMissions() { return getPlayScene()?.missions?.getSnapshot?.() || []; },
+    setPostShader(enabled) { getPlayScene()?.vfx?.setBypass?.(!enabled); }
   };
 
   ui = new UIController(run, sound, sceneControl);
@@ -86,6 +88,7 @@ async function bootstrap() {
       enemies: ps?.monsters ? ps.monsters.countActive(true) : 0,
       merit: run.meta.merit,
       stageSaved: Boolean(run.loadSavedRun()),
+      missions: ps?.missions?.getSnapshot?.() || [],
       player: {
         x: pPos.x,
         y: pPos.y,

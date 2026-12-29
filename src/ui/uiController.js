@@ -75,6 +75,7 @@ export class UIController {
       resScore: document.getElementById('res-score'),
       resKills: document.getElementById('res-kills'),
       resMoney: document.getElementById('res-money'),
+      btnResCard: document.getElementById('btn-res-card'),
       btnResNext: document.getElementById('btn-res-next'),
       hud: document.getElementById('hud'),
       hudHpText: document.getElementById('hud-hp-text'),
@@ -94,6 +95,7 @@ export class UIController {
       hudBossBar: document.getElementById('hud-boss-bar'),
       hudScore: document.getElementById('hud-score'),
       hudMoney: document.getElementById('hud-money'),
+      hudMissions: document.getElementById('hud-missions'),
       hudToast: document.getElementById('hud-toast'),
       animeCutin: document.getElementById('anime-cutin'),
       cutinImg: document.getElementById('cutin-img'),
@@ -172,8 +174,8 @@ export class UIController {
     this.pendingGameType = gameType;
     this.hideAllModals();
     this.el.setupTitle.textContent =
-      gameType === 'CAMPAIGN' ? 'ภารกิจเนื้อเรื่อง (8 ด่าน • 3 องก์)'
-        : gameType === 'BOSS_RUSH' ? 'โหมด Boss Rush (ปราบบอสทั้ง 8 ตน)'
+      gameType === 'CAMPAIGN' ? 'ภารกิจเนื้อเรื่อง Comic (12 ด่าน • 4 องก์)'
+        : gameType === 'BOSS_RUSH' ? 'โหมด Boss Rush (ปราบบอสทั้ง 12 สมรภูมิ)'
           : 'โหมดเอาชีวิตรอด (Survive)';
     this.el.stageSelectGroup.classList.toggle('hidden', gameType !== 'CAMPAIGN');
     this.el.setupModal.classList.remove('hidden');
@@ -328,7 +330,7 @@ export class UIController {
       }
       this._epiloguePicked = false;
       this.el.resultBadge.textContent = 'ชัยชนะแห่งสยาม';
-      this.el.resultTitle.textContent = this.run.gameType === 'BOSS_RUSH' ? 'พิชิต Boss Rush ครบ 8 บอส!' : 'ปราบอสูรครบ 8 ด่าน!';
+      this.el.resultTitle.textContent = this.run.gameType === 'BOSS_RUSH' ? 'พิชิต Boss Rush ครบ 12 สมรภูมิ!' : 'ปราบอสูรครบ 12 ด่าน!';
       this.el.resultSub.textContent = 'เทพบุตรบัวโลหิตและกองทัพอสูรถูกผนึกลงอย่างสมบูรณ์!';
       this.el.btnResNext.classList.add('hidden');
     } else if (outcome === 'STAGE_CLEAR') {
@@ -349,7 +351,117 @@ export class UIController {
     this.el.resScore.textContent = Math.floor(this.run.score).toLocaleString();
     this.el.resKills.textContent = String(this.run.kills);
     this.el.resMoney.textContent = `${this.run.player.money.toLocaleString()} ฿`;
+    if (this.el.btnResCard) {
+      this.el.btnResCard.onclick = () => this.exportComicRecapCard(outcome);
+    }
     this.el.resultModal.classList.remove('hidden');
+  }
+
+  _getDailySeed() {
+    const d = new Date();
+    const raw = `${d.getUTCFullYear()}${String(d.getUTCMonth() + 1).padStart(2, '0')}${String(d.getUTCDate()).padStart(2, '0')}`;
+    let h = 2166136261;
+    for (let i = 0; i < raw.length; i++) {
+      h ^= raw.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return `BL${(h >>> 0).toString(36).toUpperCase().slice(0, 4)}`;
+  }
+
+  exportComicRecapCard(outcome = 'STAGE_CLEAR') {
+    const canvas = document.createElement('canvas');
+    canvas.width = 800;
+    canvas.height = 1000;
+    const ctx = canvas.getContext('2d');
+
+    // Dark-anime halftone comic newspaper background
+    const bg = ctx.createLinearGradient(0, 0, 0, 1000);
+    bg.addColorStop(0, '#13070e');
+    bg.addColorStop(0.55, '#0b0d17');
+    bg.addColorStop(1, '#1a0912');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, 800, 1000);
+
+    ctx.fillStyle = 'rgba(244,63,94,0.09)';
+    for (let y = 18; y < 1000; y += 22) {
+      for (let x = 18; x < 800; x += 22) {
+        ctx.beginPath(); ctx.arc(x, y, 2.2, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+
+    // Thick comic border
+    ctx.strokeStyle = '#facc15';
+    ctx.lineWidth = 14;
+    ctx.strokeRect(20, 20, 760, 960);
+    ctx.strokeStyle = '#f43f5e';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(36, 36, 728, 928);
+
+    // Header masthead
+    ctx.fillStyle = '#facc15';
+    ctx.fillRect(52, 52, 696, 98);
+    ctx.fillStyle = '#09090b';
+    ctx.font = 'bold 48px Kanit, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('ปทุมโลหิต: ล่าอสูรสยาม', 400, 108);
+    ctx.font = 'bold 18px sans-serif';
+    ctx.fillText(`DAILY SEED: ${this._getDailySeed()}  •  ${outcome === 'VICTORY' ? 'VICTORY' : outcome === 'STAGE_CLEAR' ? 'STAGE CLEAR' : 'FALLEN EXORCIST'}`, 400, 138);
+
+    // Stat cards
+    const hero = getHeroById(this.run.heroId);
+    const stage = this.run.currentStage || STAGES[0];
+    const stats = [
+      ['มือปราบ', hero?.name || 'ผู้กองสยาม'],
+      ['สมรภูมิ', `ด่าน ${this.run.stageIndex + 1}: ${stage?.name || ''}`],
+      ['คะแนนรวม', Math.floor(this.run.score).toLocaleString()],
+      ['สังหารอสูร', String(this.run.kills)],
+      ['เวลา', `${Math.floor(this.run.timeSec || 0)} วินาที`],
+      ['คัมภีร์', `${(this.run.discoveredLore || []).length} / 8`]
+    ];
+
+    const finishDraw = (img) => {
+      if (img) {
+        const sc = Math.min(340 / img.width, 340 / img.height);
+        const w = img.width * sc, h = img.height * sc;
+        ctx.drawImage(img, 400 - w / 2, 180 + (340 - h) / 2, w, h);
+      }
+      ctx.textAlign = 'left';
+      stats.forEach(([k, v], i) => {
+        const col = i % 2;
+        const row = Math.floor(i / 2);
+        const bx = 66 + col * 342;
+        const by = 560 + row * 104;
+        ctx.fillStyle = 'rgba(15,23,42,0.88)';
+        ctx.fillRect(bx, by, 326, 84);
+        ctx.strokeStyle = '#facc15';
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(bx, by, 326, 84);
+        ctx.fillStyle = '#f43f5e';
+        ctx.font = 'bold 18px Kanit, sans-serif';
+        ctx.fillText(k, bx + 18, by + 30);
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = 'bold 26px Kanit, sans-serif';
+        ctx.fillText(v.slice(0, 18), bx + 18, by + 64);
+      });
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#fde047';
+      ctx.font = 'bold 20px Kanit, sans-serif';
+      ctx.fillText('BLOOD LOTUS: SIAM — GRAND ECLIPSE EDITION', 400, 922);
+
+      const link = document.createElement('a');
+      link.download = `blood-lotus-${this._getDailySeed()}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      this.sound?.playSfx?.('ui_confirm', 40, 0.9);
+      this.showBanner?.('📸 บันทึกการ์ดสรุป PNG แล้ว!', '#fde047');
+    };
+
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => finishDraw(img);
+    img.onerror = () => finishDraw(null);
+    img.src = `./assets/sprites/${hero?.spriteKey || 'hero'}.png`;
   }
 
   setBossHud(bossInfo) {
@@ -479,8 +591,8 @@ export class UIController {
       this.run.gameType === 'SURVIVE'
         ? `เอาชีวิตรอด • สังหาร ${this.run.kills}`
         : this.run.gameType === 'BOSS_RUSH'
-          ? `Boss Rush • ด่าน ${stage.id}/8`
-          : `ด่าน ${stage.id}/8: ${stage.name}`;
+          ? `Boss Rush • ด่าน ${stage.id}/${STAGES.length}`
+          : `ด่าน ${stage.id}/${STAGES.length}: ${stage.name}`;
 
     if (this.run.gameType === 'SURVIVE') {
       this.el.hudObjective.textContent = `เวลา ${Math.floor(this.run.timeSec)} วิ`;
@@ -494,6 +606,23 @@ export class UIController {
 
     this.el.hudScore.textContent = Math.floor(this.run.score).toLocaleString();
     this.el.hudMoney.textContent = `${p.money.toLocaleString()} ฿`;
+
+    // Render live Comic Tactical Mission Tracker
+    if (this.el.hudMissions && this.sceneControl?.getMissions) {
+      const mList = this.sceneControl.getMissions();
+      if (mList.length > 0) {
+        this.el.hudMissions.classList.remove('hidden');
+        this.el.hudMissions.innerHTML = `<div class="mission-hud-head">★ ภารกิจประจำด่าน</div>` + mList.map((m) => {
+          const pct = Math.min(100, Math.round((m.progress / Math.max(1, m.target)) * 100));
+          return `<div class="mission-hud-row${m.completed ? ' done' : ''}">
+            <div class="mission-hud-title">${m.completed ? '✔ ' : '▪ '}${m.title} <span>${m.progress}/${m.target}</span></div>
+            <div class="mission-hud-bar"><i style="width:${pct}%"></i></div>
+          </div>`;
+        }).join('');
+      } else {
+        this.el.hudMissions.classList.add('hidden');
+      }
+    }
 
     const slots = this.el.hudWeaponStrip.children;
     for (let i = 0; i < WEAPONS.length; i++) {
@@ -706,6 +835,11 @@ export class UIController {
 
     click('hud-btn-shop', () => this.showShop('playing'));
     click('hud-btn-light', () => { this.run.player.flashlightOn = !this.run.player.flashlightOn; this.sound.playSfx('energy_on', 60, 0.7); });
+    click('hud-btn-mute', () => {
+      const muted = this.sound.toggleMute();
+      const btn = document.getElementById('hud-btn-mute');
+      if (btn) btn.textContent = muted ? 'ปิดเสียง' : 'เสียง';
+    });
     click('hud-btn-pause', () => this.showPause());
     click('hud-guardian', () => this.sceneControl.triggerGuardian());
 
@@ -791,6 +925,10 @@ export class UIController {
       const reduced = Boolean(e.target.checked);
       window.__OHMYGAME_TUNING__?.set('vfx.shakeStrength', reduced ? 0.25 : 1.0);
       this.run.reduceFlash = reduced;
+    });
+
+    document.getElementById('opt-post-shader')?.addEventListener('change', (e) => {
+      this.sceneControl?.setPostShader?.(Boolean(e.target.checked));
     });
 
     window.addEventListener('keydown', (e) => {

@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>pb_slash_frost · Pixelbolt</title><link rel="stylesheet" href="pb_slash_frost.css"><style>body{font:16px system-ui;background:#17191d;color:#e6e7eb;margin:48px}main{display:flex;gap:32px;flex-wrap:wrap}figure{margin:0;padding:24px;background:#252930;border-radius:12px;max-width:100%;box-sizing:border-box;overflow:auto}img{width:240px;image-rendering:pixelated}figcaption{margin-top:20px}a{color:#c4b9f3}</style><h1>pb_slash_frost</h1><p>Animated PNGs. Original frame timing and transparency are preserved.</p><main><figure><img src="animations/slash-hit.png" alt="slash-hit animation"><figcaption>slash-hit</figcaption></figure></main><p><a href="pb_slash_frost.png">Sprite sheet</a> · <a href="pb_slash_frost.atlas.json">Atlas metadata</a> · <a href="pb_slash_frost.pixel.json">Editable source</a></p><script>
+function pixelWidth(native, zoom, available, ratio) {
+  const pitch = Math.min(Math.round(zoom * ratio), Math.floor(available * ratio / native));
+  return native * Math.max(1, pitch) / ratio;
+}
+function fit() {
+  for (const img of document.images) {
+    const native = 80 || img.naturalWidth;
+    if (!native) continue;
+    const room = document.body.clientWidth - 48;
+    img.style.width = pixelWidth(native, 3, room, window.devicePixelRatio || 1) + 'px';
+  }
+}
+window.addEventListener('resize', fit);
+window.addEventListener('load', fit);
+fit();
+</script></html>

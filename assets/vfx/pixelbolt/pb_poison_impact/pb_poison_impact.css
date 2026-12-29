@@ -1,0 +1,22 @@
+/* Pixelbolt: atlas coordinates are pixels at the exported scale. */
+.pf-pb_poison_impact {
+  display: inline-block;
+  width: 64px; height: 64px;
+  background-image: url("pb_poison_impact.png");
+  background-repeat: no-repeat; image-rendering: pixelated;
+}
+.pf-pb_poison_impact-impact { background-position: -0px -0px; animation: pf-pb_poison_impact-impact 676ms steps(1, end) 1 forwards; }
+@keyframes pf-pb_poison_impact-impact {
+  0% { background-position: -0px -0px; }
+  5.91715976% { background-position: -64px -0px; }
+  17.75147929% { background-position: -128px -0px; }
+  23.81656805% { background-position: -192px -0px; }
+  36.98224852% { background-position: -256px -0px; }
+  44.37869822% { background-position: -320px -0px; }
+  61.83431953% { background-position: -384px -0px; }
+  72.63313609% { background-position: -448px -0px; }
+  100% { background-position: -448px -0px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-pb_poison_impact-impact { animation: none; }
+}

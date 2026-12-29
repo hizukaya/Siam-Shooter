@@ -1,0 +1,91 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="pb_shadow_nova.png" id="1_sheet"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_area_0"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 0, 64, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_area_2"]
+atlas = ExtResource("1_sheet")
+region = Rect2(64, 0, 64, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_area_4"]
+atlas = ExtResource("1_sheet")
+region = Rect2(128, 0, 64, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_area_6"]
+atlas = ExtResource("1_sheet")
+region = Rect2(192, 0, 64, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_area_8"]
+atlas = ExtResource("1_sheet")
+region = Rect2(256, 0, 64, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_area_9"]
+atlas = ExtResource("1_sheet")
+region = Rect2(320, 0, 64, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_area_11"]
+atlas = ExtResource("1_sheet")
+region = Rect2(384, 0, 64, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_area_13"]
+atlas = ExtResource("1_sheet")
+region = Rect2(448, 0, 64, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_area_15"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 64, 64, 64)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_area_17"]
+atlas = ExtResource("1_sheet")
+region = Rect2(64, 64, 64, 64)
+filter_clip = true
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.8518518518518519,
+"texture": SubResource("AtlasTexture_area_0")
+}, {
+"duration": 1.8518518518518519,
+"texture": SubResource("AtlasTexture_area_2")
+}, {
+"duration": 1.8888888888888888,
+"texture": SubResource("AtlasTexture_area_4")
+}, {
+"duration": 1.9444444444444444,
+"texture": SubResource("AtlasTexture_area_6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_area_8")
+}, {
+"duration": 2.1296296296296298,
+"texture": SubResource("AtlasTexture_area_9")
+}, {
+"duration": 2.3333333333333335,
+"texture": SubResource("AtlasTexture_area_11")
+}, {
+"duration": 2.6481481481481484,
+"texture": SubResource("AtlasTexture_area_13")
+}, {
+"duration": 3.037037037037037,
+"texture": SubResource("AtlasTexture_area_15")
+}, {
+"duration": 3.5555555555555554,
+"texture": SubResource("AtlasTexture_area_17")
+}],
+"loop": false,
+"name": &"area",
+"speed": 18.51851851851852
+}]

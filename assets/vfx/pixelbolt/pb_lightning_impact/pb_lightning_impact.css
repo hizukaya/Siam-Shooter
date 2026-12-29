@@ -1,0 +1,22 @@
+/* Pixelbolt: atlas coordinates are pixels at the exported scale. */
+.pf-pb_lightning_impact {
+  display: inline-block;
+  width: 64px; height: 64px;
+  background-image: url("pb_lightning_impact.png");
+  background-repeat: no-repeat; image-rendering: pixelated;
+}
+.pf-pb_lightning_impact-impact { background-position: -0px -0px; animation: pf-pb_lightning_impact-impact 566ms steps(1, end) 1 forwards; }
+@keyframes pf-pb_lightning_impact-impact {
+  0% { background-position: -0px -0px; }
+  7.06713781% { background-position: -64px -0px; }
+  14.13427562% { background-position: -128px -0px; }
+  21.37809187% { background-position: -192px -0px; }
+  36.74911661% { background-position: -256px -0px; }
+  45.58303887% { background-position: -320px -0px; }
+  55.83038869% { background-position: -384px -0px; }
+  67.84452297% { background-position: -448px -0px; }
+  100% { background-position: -448px -0px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-pb_lightning_impact-impact { animation: none; }
+}

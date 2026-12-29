@@ -1,0 +1,343 @@
+{
+  "version": 1,
+  "name": "holy-spells",
+  "width": 64,
+  "height": 64,
+  "palette": { "W": "#fffef0", "Y": "#fff3b0", "y": "#ffd84d", "g": "#e0a83a", "o": "#b8742a", "s": "#4a4e63" },
+  "symbols": {
+    "stand-in": [
+      ".....ssssss.....",
+      "....ssssssss....",
+      "....ssssssss....",
+      "....ssssssss....",
+      "....ssssssss....",
+      ".....ssssss.....",
+      "......ssss......",
+      "...ssssssssss...",
+      "..ssssssssssss..",
+      "..ssssssssssss..",
+      ".sss.ssssss.sss.",
+      ".sss.ssssss.sss.",
+      ".sss.ssssss.sss.",
+      ".sss.ssssss.sss.",
+      ".sss.ssssss.sss.",
+      ".sss.ssssss.sss.",
+      ".sss.ssssss.sss.",
+      ".sss.ssssss.sss.",
+      ".ss..ssssss..ss.",
+      ".ss..ssssss..ss.",
+      ".....ssssss.....",
+      ".....ssssss.....",
+      "....sss..sss....",
+      "....sss..sss....",
+      "....sss..sss....",
+      "....sss..sss....",
+      "....sss..sss....",
+      "....sss..sss....",
+      "....sss..sss....",
+      "....sss..sss....",
+      "....sss..sss....",
+      "....sss..sss....",
+      "....sss..sss....",
+      "...ssss..ssss..."
+    ],
+    "twinkle": [
+      "..y..",
+      "..Y..",
+      "yYWYy",
+      "..Y..",
+      "..y.."
+    ],
+    "mote-big": [
+      ".Y.",
+      "YWY",
+      ".Y."
+    ],
+    "mote-cross": [
+      ".y.",
+      "yYy",
+      ".y."
+    ],
+    "mote": ["Y"],
+    "mote-y": ["y"],
+    "mote-g": ["g"]
+  },
+  "anchor": [32, 40],
+  "frames": [
+    {
+      "name": "projectile-0-0",
+      "duration": 60,
+      "ops": [
+        {
+          "op": "grid",
+          "x": 13,
+          "y": 31,
+          "rows": [
+            "...................g.........",
+            "...................g.........",
+            "...................g.........",
+            "...................y.........",
+            ".................ooyoo.......",
+            ".........o....oooggyggo......",
+            "....ooggggyyyyyYYggygggo.....",
+            ".........oo...oggyyYygggo....",
+            "...oooooggggggggyyYYYyggo....",
+            "oooggggyyyyyyYYYYWWWYYyyyyggg",
+            "...oooooggggggggyyYYYYygo....",
+            ".........oo...oggyYYYyggo....",
+            "....ooggggyyyyyYYgyyyggo.....",
+            ".........o....oooggyggo......",
+            ".................ooyoo.......",
+            "...................y.........",
+            "...................g.........",
+            "...................g.........",
+            "...................g........."
+          ]
+        },
+        { "op": "stamp", "symbol": "mote-y", "x": 23, "y": 37 },
+        { "op": "stamp", "symbol": "mote-y", "x": 24, "y": 42 }
+      ]
+    },
+    {
+      "name": "projectile-0-1",
+      "duration": 60,
+      "ops": [
+        {
+          "op": "grid",
+          "x": 13,
+          "y": 31,
+          "rows": [
+            "...................g.........",
+            "...................g.........",
+            "...................g.........",
+            "...................y.........",
+            ".................ooyoo.......",
+            "............ooo.oggyggo......",
+            "....ooggggyyyyyYYggygggo.....",
+            "............oooggyyYygggo....",
+            "...oooooggggggggyyYYYyggo....",
+            "oooggggyyyyyyYYYYWWWYYyyyyggg",
+            "...oooooggggggggyyYYYYygo....",
+            "............oooggyYYYyggo....",
+            "....ooggggyyyyyYYgyyyggo.....",
+            "............ooo.oggyggo......",
+            ".................ooyoo.......",
+            "...................y.........",
+            "...................g.........",
+            "...................g.........",
+            "...................g........."
+          ]
+        },
+        { "op": "stamp", "symbol": "mote-g", "x": 23, "y": 42 },
+        { "op": "stamp", "symbol": "mote-big", "x": 24, "y": 35 }
+      ]
+    },
+    {
+      "name": "projectile-0-2",
+      "duration": 60,
+      "ops": [
+        {
+          "op": "grid",
+          "x": 13,
+          "y": 32,
+          "rows": [
+            "...................g........",
+            "...................g........",
+            "...................y........",
+            ".................ooyoo......",
+            "...........oo...oggyggo.....",
+            "....ooggggyyyyyYYggygggo....",
+            "...........ooooggyyYygggo...",
+            "...oooooooggggggyyYYYyggo...",
+            "oooggggyyyyyyYYYYWWWYYyyyygg",
+            "...oooooooggggggyyYYYYygo...",
+            "...........ooooggyYYYyggo...",
+            "....ooggggyyyyyYYgyyyggo....",
+            "...........oo...oggyggo.....",
+            ".................ooyoo......",
+            "...................y........",
+            "...................g........",
+            "...................g........"
+          ]
+        },
+        { "op": "stamp", "symbol": "mote-big", "x": 24, "y": 35 }
+      ]
+    },
+    {
+      "name": "projectile-0-3",
+      "duration": 60,
+      "ops": [
+        {
+          "op": "grid",
+          "x": 13,
+          "y": 32,
+          "rows": [
+            "...................g........",
+            "...................g........",
+            "...................y........",
+            ".................ooyoo......",
+            "..........oo...ooggyggo.....",
+            "....ooggggyyyyyYYggygggo....",
+            "..........oo..oggyyYygggo...",
+            "...oooooooggggggyyYYYyggo...",
+            "oooggggyyyyyyYYYYWWWYYyyyygg",
+            "...oooooooggggggyyYYYYygo...",
+            "..........oo..oggyYYYyggo...",
+            "....ooggggyyyyyYYgyyyggo....",
+            "..........oo...ooggyggo.....",
+            ".................ooyoo......",
+            "...................y........",
+            "...................g........",
+            "...................g........"
+          ]
+        },
+        { "op": "stamp", "symbol": "mote", "x": 24, "y": 36 },
+        { "op": "stamp", "symbol": "mote-cross", "x": 21, "y": 42 }
+      ]
+    },
+    {
+      "name": "projectile-0-4",
+      "duration": 60,
+      "ops": [
+        {
+          "op": "grid",
+          "x": 13,
+          "y": 33,
+          "rows": [
+            "...................g.......",
+            "...................y.......",
+            ".................ooyoo.....",
+            ".........o....oooggyggo....",
+            "....ooggggyyyyyYYggygggo...",
+            ".........oo...oggyyYygggo..",
+            "...oooooggggggggyyYYYyggo..",
+            "oooggggyyyyyyYYYYWWWYYyyyyg",
+            "...oooooggggggggyyYYYYygo..",
+            ".........oo...oggyYYYyggo..",
+            "....ooggggyyyyyYYgyyyggo...",
+            ".........o....oooggyggo....",
+            ".................ooyoo.....",
+            "...................y.......",
+            "...................g......."
+          ]
+        },
+        { "op": "stamp", "symbol": "mote-y", "x": 24, "y": 36 },
+        { "op": "stamp", "symbol": "mote-cross", "x": 20, "y": 42 },
+        { "op": "stamp", "symbol": "mote-big", "x": 23, "y": 37 }
+      ]
+    },
+    {
+      "name": "projectile-0-5",
+      "duration": 60,
+      "ops": [
+        {
+          "op": "grid",
+          "x": 13,
+          "y": 32,
+          "rows": [
+            "...................g........",
+            "...................g........",
+            "...................y........",
+            ".................ooyoo......",
+            "............ooo.oggyggo.....",
+            "....ooggggyyyyyYYggygggo....",
+            "............oooggyyYygggo...",
+            "...oooooggggggggyyYYYyggo...",
+            "oooggggyyyyyyYYYYWWWYYyyyygg",
+            "...oooooggggggggyyYYYYygo...",
+            "............oooggyYYYyggo...",
+            "....ooggggyyyyyYYgyyyggo....",
+            "............ooo.oggyggo.....",
+            ".................ooyoo......",
+            "...................y........",
+            "...................g........",
+            "...................g........"
+          ]
+        },
+        { "op": "stamp", "symbol": "mote-y", "x": 21, "y": 43 },
+        { "op": "stamp", "symbol": "mote-big", "x": 23, "y": 36 }
+      ]
+    },
+    {
+      "name": "projectile-0-6",
+      "duration": 60,
+      "ops": [
+        {
+          "op": "grid",
+          "x": 13,
+          "y": 32,
+          "rows": [
+            "...................g........",
+            "...................g........",
+            "...................y........",
+            ".................ooyoo......",
+            "...........oo...oggyggo.....",
+            "....ooggggyyyyyYYggygggo....",
+            "...........ooooggyyYygggo...",
+            "...oooooooggggggyyYYYyggo...",
+            "oooggggyyyyyyYYYYWWWYYyyyygg",
+            "...oooooooggggggyyYYYYygo...",
+            "...........ooooggyYYYyggo...",
+            "....ooggggyyyyyYYgyyyggo....",
+            "...........oo...oggyggo.....",
+            ".................ooyoo......",
+            "...................y........",
+            "...................g........",
+            "...................g........"
+          ]
+        },
+        { "op": "stamp", "symbol": "mote-g", "x": 21, "y": 43 },
+        { "op": "stamp", "symbol": "mote", "x": 23, "y": 37 },
+        { "op": "stamp", "symbol": "mote-cross", "x": 24, "y": 41 }
+      ]
+    },
+    {
+      "name": "projectile-0-7",
+      "duration": 60,
+      "ops": [
+        {
+          "op": "grid",
+          "x": 13,
+          "y": 31,
+          "rows": [
+            "...................g.........",
+            "...................g.........",
+            "...................g.........",
+            "...................y.........",
+            ".................ooyoo.......",
+            "..........oo...ooggyggo......",
+            "....ooggggyyyyyYYggygggo.....",
+            "..........oo..oggyyYygggo....",
+            "...oooooooggggggyyYYYyggo....",
+            "oooggggyyyyyyYYYYWWWYYyyyyggg",
+            "...oooooooggggggyyYYYYygo....",
+            "..........oo..oggyYYYyggo....",
+            "....ooggggyyyyyYYgyyyggo.....",
+            "..........oo...ooggyggo......",
+            ".................ooyoo.......",
+            "...................y.........",
+            "...................g.........",
+            "...................g.........",
+            "...................g........."
+          ]
+        },
+        { "op": "stamp", "symbol": "mote", "x": 23, "y": 37 },
+        { "op": "stamp", "symbol": "mote-cross", "x": 23, "y": 41 }
+      ]
+    }
+  ],
+  "animations": {
+    "projectile-0": {
+      "frames": [
+        "projectile-0-0",
+        "projectile-0-1",
+        "projectile-0-2",
+        "projectile-0-3",
+        "projectile-0-4",
+        "projectile-0-5",
+        "projectile-0-6",
+        "projectile-0-7"
+      ]
+    }
+  }
+}

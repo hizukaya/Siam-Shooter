@@ -1,0 +1,56 @@
+[
+  {
+    "key": "enemy_orb_blood",
+    "png": "./assets/vfx/enemy/enemy_orb_blood.png",
+    "fw": 112,
+    "fh": 88,
+    "frames": 8,
+    "fps": 20,
+    "loop": true
+  },
+  {
+    "key": "enemy_orb_poison",
+    "png": "./assets/vfx/enemy/enemy_orb_poison.png",
+    "fw": 112,
+    "fh": 88,
+    "frames": 8,
+    "fps": 20,
+    "loop": true
+  },
+  {
+    "key": "enemy_orb_spirit",
+    "png": "./assets/vfx/enemy/enemy_orb_spirit.png",
+    "fw": 112,
+    "fh": 88,
+    "frames": 8,
+    "fps": 20,
+    "loop": true
+  },
+  {
+    "key": "enemy_cast_sigil",
+    "png": "./assets/vfx/enemy/enemy_cast_sigil.png",
+    "fw": 128,
+    "fh": 128,
+    "frames": 8,
+    "fps": 22,
+    "loop": false
+  },
+  {
+    "key": "enemy_blade_wave",
+    "png": "./assets/vfx/enemy/enemy_blade_wave.png",
+    "fw": 128,
+    "fh": 112,
+    "frames": 8,
+    "fps": 22,
+    "loop": true
+  },
+  {
+    "key": "enemy_seeker_heart",
+    "png": "./assets/vfx/enemy/enemy_seeker_heart.png",
+    "fw": 112,
+    "fh": 112,
+    "frames": 8,
+    "fps": 20,
+    "loop": true
+  }
+]

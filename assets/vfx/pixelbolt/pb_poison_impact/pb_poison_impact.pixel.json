@@ -1,0 +1,484 @@
+{
+  "version": 1,
+  "name": "pb_poison_impact",
+  "width": 64,
+  "height": 64,
+  "palette": {
+    "L": "#e8ff9a",
+    "l": "#a8e05a",
+    "g": "#5aa83a",
+    "G": "#2f6b3a",
+    "k": "#2b1d33",
+    "v": "#6b3a8f",
+    "V": "#a463c9",
+    "b": "#d6ea8ca6",
+    "a": "#8db84a80",
+    "A": "#4d7a3a59"
+  },
+  "symbols": {
+    "gb3": [
+      ".l.",
+      "l.g",
+      ".g."
+    ],
+    "gb4": [
+      ".ll.",
+      "lL.g",
+      "l..g",
+      ".gg."
+    ],
+    "gb5": [
+      ".lll.",
+      "lL..g",
+      "l...g",
+      "l...g",
+      ".ggg."
+    ],
+    "gpop": [
+      ".l..l.",
+      "l....l",
+      "......",
+      "......",
+      "g....g",
+      ".g..g."
+    ],
+    "vb3": [
+      ".V.",
+      "V.v",
+      ".v."
+    ],
+    "vb4": [
+      ".VV.",
+      "VL.v",
+      "V..v",
+      ".vv."
+    ],
+    "vb5": [
+      ".VVV.",
+      "VL..v",
+      "V...v",
+      "V...v",
+      ".vvv."
+    ],
+    "vpop": [
+      ".V..V.",
+      "V....V",
+      "......",
+      "......",
+      "v....v",
+      ".v..v."
+    ]
+  },
+  "anchor": [
+    32,
+    40
+  ],
+  "frames": [
+    {
+      "name": "impact-0",
+      "duration": 40,
+      "points": {
+        "hit": [
+          32,
+          40
+        ]
+      },
+      "ops": [
+        {
+          "op": "grid",
+          "x": 17,
+          "y": 25,
+          "rows": [
+            "..............kkk.............",
+            ".............kLLLk............",
+            "............kLLLgGk...........",
+            ".....kkk....kLLgGGk...........",
+            "....kLLLk...kLggGGk...........",
+            "...kLLLgGk...kggggk...........",
+            "...kLLgGGk....kgggkkkkkk......",
+            "...kLgGGGkk.k.kgggggLLLGk.....",
+            "....kGGGGkgkLkkLgggglggGk.....",
+            ".....kkkk.kgLLLggggglGGGk.....",
+            "..........kLgggggggllGGGk.....",
+            "..........kLggglgggglGGk......",
+            "..kkk....kLggggglggggGk..kkk..",
+            ".kLLLk.kkLglglllllglgGk.kLLLk.",
+            "kLLLGGkLLLglllllllglggkkLLLgGk",
+            "kLLgGGkkLLglglllllglgggkLLgGGk",
+            "kLGGGGk.kggggglllggggGGgggGGGk",
+            ".kGGGk..kLgggggglgggGGGGGGGGk.",
+            "..kkk...kLggggggggggGGkkkkkk..",
+            ".......kkkgggggggggGgk.k......",
+            "......kLLLggggggggGgkkkgk.....",
+            ".....kLLLGGggggggggggggLGk....",
+            ".....kLLlGGkkggggggggggGGGk...",
+            ".....kLGGGGkkggggGGgggGGGk....",
+            "......kGGGk.kLllGGGkkGGGGk....",
+            ".......kkk..kLggGGk..kGkk.....",
+            "............kLgGGGk...k.......",
+            ".............kGGGk............",
+            "..............kkk............."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "impact-1",
+      "duration": 80,
+      "ops": [
+        {
+          "op": "grid",
+          "x": 15,
+          "y": 23,
+          "rows": [
+            ".................k................",
+            "...............kkLk...............",
+            "..............kLLLGk..............",
+            "..............kLLgGGk.............",
+            ".....kkk......kLgGGGk.............",
+            "....kLLLk.....kLGGGk..............",
+            "...kLLLGGk.....kkgkgk...kkk.......",
+            "...kLLGGGk.......kkgk..kLLLk......",
+            "...kLGGGGbb.......kkkkkkLLGGk.....",
+            "....kkGGbaAbbbb..kLkgggLgGGGk.....",
+            "......bbaaaaLbakkLLgggggGGGGk.....",
+            "......baaaaaagaLLLLggggGGGGk......",
+            "......baaAAaaggLLggggggbbbk.......",
+            "......baaAAaaLggggggggggbbb.......",
+            "...k.bbaaaaLLgggggggggggaaA..kkk..",
+            "..kLkbbaaaLLLggggggggggGGaa.kLLLk.",
+            ".kLLLGaaagLLgggggggggggggaaaLLLGGk",
+            "kLLgGGaaaAkggggggggggggggaaaLLgGGk",
+            "kLLGGGAaaAkLggggggggggGGGggaLGGGGk",
+            ".kGGGk....kggggggggggGGGGGGGGGGGk.",
+            "..kkk.....kgggggggggGGGGbaaakkkk..",
+            "..........kGggggggggGGkk.AaA......",
+            "........kkkkkkggggGGGk............",
+            ".......kLLLk..kggGGGGk....kk......",
+            "......kLLLGGk.kgGkggk....kLLk.....",
+            "......kLLGGGk.kLgkkk....kLLLGk....",
+            "......kLGGGGk.kggk.....kgLLGGk....",
+            ".......kGGGk..kLkgkk....kgGGGk....",
+            "........kkk...kLgggGk...kGGGGk....",
+            "..............kLggGGk....kkkk.....",
+            "..............kLggGGk.............",
+            "...............kGGGGk.............",
+            "................kGGk..............",
+            ".................kk..............."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "impact-3",
+      "duration": 41,
+      "ops": [
+        {
+          "op": "grid",
+          "x": 13,
+          "y": 21,
+          "rows": [
+            "..................k....................",
+            ".................kLkk..................",
+            "................kLLLGk.................",
+            "................kLLGGk.................",
+            "....kk..........kLGGGk.................",
+            "...kLLk...bbb....kGGk..................",
+            "..kLLLGkbbbbbb....kk.........kkk.......",
+            "..kLLGGbbbbaaaab............kLLLk......",
+            "...kGGGbbaaaaaaab..........kLLLGk......",
+            "....kkbaaaaaaaaaaa.........kLLGGk......",
+            "......baaaaaaaaaaaA....bbbb.kGGGk......",
+            "......baaaaaaaaaaaA..bbbbbbbbkkk.......",
+            ".....bbaaaaaaaaaaaA.bbbbaaaaab.........",
+            "....bbbaaaaaaaaaaaaAAaaaaaaaaaa........",
+            "...bbbaaaaaaaaaaaaaaaaaaaaaaaaaa.......",
+            "...bbaaaaaaaaaaaaaaaaaaaaaaaaaaaA......",
+            "...baaaaaaaaAAAAaaaaaaaaaaaaaaaaa......",
+            "...AaaaaaaaA....Aaaaaaaaaaaaaaaaa..kkk.",
+            ".kkkAaaaaaaA....AaaaaaaAAaaaaaaaa.kLLLk",
+            "kLLLAaaaaaaA....AaaaaaaAAaaaaaaaA.kLLGk",
+            "kLLGkAAaaaA......AaaaaaAAaaaaaaa..kLLGk",
+            "kLLGk..AAA........AaaaA..AaaaaaA...kGk.",
+            ".kGk...............AAA....AAAA......k..",
+            "..k....................................",
+            ".......................................",
+            ".......................................",
+            ".......................................",
+            ".........k.............................",
+            "........kLk............................",
+            ".......kkLGk...........................",
+            "......kLLGGk..................kkkk.....",
+            ".......kLGGk.................kLLLLk....",
+            "........kkk..................kLLGGk....",
+            ".............................kLGGGk....",
+            "...................kk.........kGGGk....",
+            "..................kLLk.........kkk.....",
+            "..................kLLGk................",
+            ".................kLGGGk................",
+            "..................kGGGk................",
+            "...................kkk................."
+          ]
+        }
+      ]
+    },
+    {
+      "name": "impact-4",
+      "duration": 89,
+      "ops": [
+        {
+          "op": "grid",
+          "x": 12,
+          "y": 21,
+          "rows": [
+            "..................kkk.....................",
+            ".................kLLLk....................",
+            ".................kLLGGk...................",
+            ".................kLGGGk...................",
+            "....kk....bbbbb...kGGk....................",
+            "...kLLk..bbbaaaA...kk...........k.........",
+            "..kLLLGkbbbaaaaaab.............kLk........",
+            "..kLLGkbbaaaaaaaaaA...........kLLLk.......",
+            "...kGk.bbaaaaaaaaaaA.....bb...kLLGk.......",
+            "....k..baaaaaaaaaaaa...bbbbbb.kLGk........",
+            "......bbaaaaaaaaaaaaA.bbbbaaaAbkk.........",
+            "....bbbbaaaaaaaaaaaaaAbbaaaaaaab..........",
+            "...bbbbaaaaaaaaaaaaaaaaaaaaaaaaaab........",
+            "...bbaaaaaaaaaaaaaaaaaaaaaaaaaaaaa........",
+            "...baaaaaaaaaaaaaaaaaaaaaaaaaaaaaaA.......",
+            "..baaaaaaaaaaaAAaaaaaaaaaaaaaaaaaaa.......",
+            "..AaaaaaaaaaaA..Aaaaaaaaaaaaaaaaaaa.......",
+            "...AaaaaaaaaA...Aaaaaaaaaaaaaaaaaaa.......",
+            "...AaaaaaaaaA....aaaaaaaaaaaaaaaaaA...kk..",
+            ".kk.AaaaaaaA.....AaaaaaaaaaaaaaaaaA..kLLk.",
+            "kLLk.AAaaaaA......aaaaaaAAaaaaaaaA...kLLGk",
+            "kLLGk..AAAA.......AAaaaAAAAaaaaaA....kLGk.",
+            "kLGk................AAA....AAAA.......kk..",
+            ".kk.......................................",
+            "..........................................",
+            "..........................................",
+            "..........................................",
+            "..........................................",
+            "..........................................",
+            ".........k................................",
+            "........kLk...............................",
+            "........kLGk..............................",
+            ".......kLGk......................kkk......",
+            "........kk......................kLLLk.....",
+            "................................kLLGk.....",
+            "....................kkk.........kLGGk.....",
+            "...................kLLLk........kGGGk.....",
+            "...................kLLGk.........kkk......",
+            "...................kLGk...................",
+            "....................kk...................."
+          ]
+        },
+        {
+          "op": "stamp",
+          "symbol": "vb3",
+          "x": 24,
+          "y": 32
+        },
+        {
+          "op": "stamp",
+          "symbol": "vb3",
+          "x": 38,
+          "y": 28
+        }
+      ]
+    },
+    {
+      "name": "impact-6",
+      "duration": 50,
+      "ops": [
+        {
+          "op": "grid",
+          "x": 13,
+          "y": 21,
+          "rows": [
+            ".................kkk..................",
+            "................kLLLk.................",
+            "...........bb...kLLGk.................",
+            ".........bbbbA..kLGk..................",
+            "........bbbaaaAA.kk...................",
+            ".......bbbaaaaaaA...............kkk...",
+            ".......bbaaaaaaaab.............kLLLk..",
+            ".......baaaaaaaaaaA....bbbb....kLLGk..",
+            "......baaaaaaaaaaaA...bbbbbA...kLGk...",
+            ".....bbaaaaaaaaaaaa..bbbaaaaA...kk....",
+            "..bbbbbaaaaaaaaaaaaAAbbaaaaaaA........",
+            "..bbbaaaaaaaaaaaaaaaabaaaaaaaabbb.....",
+            ".baaaaaaaaaaAAAaaaaaaaaaaaaaaabbbb....",
+            "baaaaaaaaaaA...Aaaaaaaaaaaaaaaaaaa....",
+            "AaaaaaaaaaA.....AaaaaaaaaaaaaaaaaaA...",
+            "AaaaaaaaaA......AaaaaaaaaAaaaaaaaaA...",
+            ".AaaaaaaaA......AaaaaaaAAaaaaaaaaaA...",
+            "..AaaaaaaA.......aaaaaaAAaaaaaaaaa....",
+            "...AaaaaaA.......AaaaaaAAaaaaaaaa.....",
+            ".....AAAA.........AAAAA..AaaaaaA......",
+            "....................AA.....AAA........",
+            "......................................",
+            "......................................",
+            "......................................",
+            "......................................",
+            "......................................",
+            "......................................",
+            "......................................",
+            "......................................",
+            "......................................",
+            "......................................",
+            "......................................",
+            "......................................",
+            "......................................",
+            "......................................",
+            "....................................k.",
+            "..................................kkLk",
+            ".................................kLLGk",
+            "..................................kGk.",
+            "...................................k.."
+          ]
+        },
+        {
+          "op": "stamp",
+          "symbol": "vb4",
+          "x": 23,
+          "y": 30
+        },
+        {
+          "op": "stamp",
+          "symbol": "vb5",
+          "x": 37,
+          "y": 26
+        }
+      ]
+    },
+    {
+      "name": "impact-7",
+      "duration": 118,
+      "ops": [
+        {
+          "op": "grid",
+          "x": 12,
+          "y": 23,
+          "rows": [
+            "............bbb.....................",
+            "..........bbbbA.....................",
+            ".........bbbaaaAA...................",
+            ".........bbaaaaaaA..................",
+            ".........baaaaaaaab......bb.........",
+            "........baaaaaaaaaa.....bbbA........",
+            ".......baaaaaaaaaaaA...bbbaaA.......",
+            "...bbbbaaaaaaAaaaaaA..bbaaaaaA......",
+            ".bbbbbbaaaaaA.AaaaAAAbbbaaaaaA......",
+            "bbbaaaaaaaaA.....AAAaabaaaaaA.Abbb..",
+            "bbaaaaaaaaaA......AaaaaaaaaAAaabbbA.",
+            "baaaaaaaaaA.......aaaaaaaA..AabaaaaA",
+            "AaaaaaaaAA........aaaaaaA..AabaaaaaA",
+            ".AaaaaaaaA........aaaaaaA.AaaaaaaaaA",
+            "..AAaaaaaA........AaaaaaA.Abaaaaaaa.",
+            ".....AaaaA.........AaaaaA.Aaaaaaaa..",
+            "......AAA...........AAaA...AaaaaA...",
+            "............................AAA....."
+          ]
+        },
+        {
+          "op": "stamp",
+          "symbol": "vb5",
+          "x": 23,
+          "y": 29
+        },
+        {
+          "op": "stamp",
+          "symbol": "vb5",
+          "x": 37,
+          "y": 25
+        }
+      ]
+    },
+    {
+      "name": "impact-9",
+      "duration": 73,
+      "ops": [
+        {
+          "op": "grid",
+          "x": 11,
+          "y": 23,
+          "rows": [
+            "...............b....................",
+            "..............bA....................",
+            "....................................",
+            "...........bb...Ab..................",
+            "................bAA........b........",
+            ".................AA.......baA.......",
+            ".........b...............baa........",
+            "..bbbb.bbaA..............AaA........",
+            ".bbbaA..aA...........bb.............",
+            "bbba.................bbA.........bb.",
+            ".AaA.................baA.........bbA",
+            ".A...................Aaa.........baA",
+            ".......b..............aaA.....bbbaa.",
+            "......bA..............AaA.....bbaaA.",
+            ".............................baaA..."
+          ]
+        },
+        {
+          "op": "stamp",
+          "symbol": "vb5",
+          "x": 23,
+          "y": 28
+        },
+        {
+          "op": "stamp",
+          "symbol": "vpop",
+          "x": 36,
+          "y": 23
+        }
+      ]
+    },
+    {
+      "name": "impact-10",
+      "duration": 185,
+      "ops": [
+        {
+          "op": "grid",
+          "x": 11,
+          "y": 26,
+          "rows": [
+            "..........................b.........",
+            "...........................b........",
+            "....................................",
+            "........b...........................",
+            "..bbb..b............................",
+            ".b.A..................b.............",
+            "bA....................bA............",
+            ".................................bbA",
+            ".......................A..........A.",
+            ".......................A.......b....",
+            "................................b..."
+          ]
+        },
+        {
+          "op": "stamp",
+          "symbol": "vpop",
+          "x": 22,
+          "y": 27
+        }
+      ]
+    }
+  ],
+  "animations": {
+    "impact": {
+      "frames": [
+        "impact-0",
+        "impact-1",
+        "impact-3",
+        "impact-4",
+        "impact-6",
+        "impact-7",
+        "impact-9",
+        "impact-10"
+      ],
+      "loop": false
+    }
+  }
+}

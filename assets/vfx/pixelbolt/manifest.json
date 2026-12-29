@@ -1,0 +1,137 @@
+[
+  {
+    "key": "pb_slash_crimson",
+    "png": "./assets/vfx/pixelbolt/pb_slash_crimson/pb_slash_crimson.png",
+    "json": "./assets/vfx/pixelbolt/pb_slash_crimson/pb_slash_crimson.atlas.json",
+    "frameWidth": 80,
+    "frameHeight": 64,
+    "frameCount": 9,
+    "fps": 20
+  },
+  {
+    "key": "pb_slash_frost",
+    "png": "./assets/vfx/pixelbolt/pb_slash_frost/pb_slash_frost.png",
+    "json": "./assets/vfx/pixelbolt/pb_slash_frost/pb_slash_frost.atlas.json",
+    "frameWidth": 80,
+    "frameHeight": 64,
+    "frameCount": 9,
+    "fps": 20
+  },
+  {
+    "key": "pb_fire_explosion",
+    "png": "./assets/vfx/pixelbolt/pb_fire_explosion/pb_fire_explosion.png",
+    "json": "./assets/vfx/pixelbolt/pb_fire_explosion/pb_fire_explosion.atlas.json",
+    "frameWidth": 96,
+    "frameHeight": 96,
+    "frameCount": 12,
+    "fps": 26
+  },
+  {
+    "key": "pb_lightning_strike",
+    "png": "./assets/vfx/pixelbolt/pb_lightning_strike/pb_lightning_strike.png",
+    "json": "./assets/vfx/pixelbolt/pb_lightning_strike/pb_lightning_strike.atlas.json",
+    "frameWidth": 96,
+    "frameHeight": 104,
+    "frameCount": 12,
+    "fps": 26
+  },
+  {
+    "key": "pb_holy_nova",
+    "png": "./assets/vfx/pixelbolt/pb_holy_nova/pb_holy_nova.png",
+    "json": "./assets/vfx/pixelbolt/pb_holy_nova/pb_holy_nova.atlas.json",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "frameCount": 10,
+    "fps": 22
+  },
+  {
+    "key": "pb_shadow_nova",
+    "png": "./assets/vfx/pixelbolt/pb_shadow_nova/pb_shadow_nova.png",
+    "json": "./assets/vfx/pixelbolt/pb_shadow_nova/pb_shadow_nova.atlas.json",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "frameCount": 10,
+    "fps": 22
+  },
+  {
+    "key": "pb_poison_impact",
+    "png": "./assets/vfx/pixelbolt/pb_poison_impact/pb_poison_impact.png",
+    "json": "./assets/vfx/pixelbolt/pb_poison_impact/pb_poison_impact.atlas.json",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "frameCount": 8,
+    "fps": 18
+  },
+  {
+    "key": "pb_water_impact",
+    "png": "./assets/vfx/pixelbolt/pb_water_impact/pb_water_impact.png",
+    "json": "./assets/vfx/pixelbolt/pb_water_impact/pb_water_impact.atlas.json",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "frameCount": 8,
+    "fps": 18
+  },
+  {
+    "key": "pb_ice_impact",
+    "png": "./assets/vfx/pixelbolt/pb_ice_impact/pb_ice_impact.png",
+    "json": "./assets/vfx/pixelbolt/pb_ice_impact/pb_ice_impact.atlas.json",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "frameCount": 8,
+    "fps": 18
+  },
+  {
+    "key": "pb_fire_impact",
+    "png": "./assets/vfx/pixelbolt/pb_fire_impact/pb_fire_impact.png",
+    "json": "./assets/vfx/pixelbolt/pb_fire_impact/pb_fire_impact.atlas.json",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "frameCount": 8,
+    "fps": 18
+  },
+  {
+    "key": "pb_lightning_impact",
+    "png": "./assets/vfx/pixelbolt/pb_lightning_impact/pb_lightning_impact.png",
+    "json": "./assets/vfx/pixelbolt/pb_lightning_impact/pb_lightning_impact.atlas.json",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "frameCount": 8,
+    "fps": 18
+  },
+  {
+    "key": "pb_blood_aura",
+    "png": "./assets/vfx/pixelbolt/pb_blood_aura/pb_blood_aura.png",
+    "json": "./assets/vfx/pixelbolt/pb_blood_aura/pb_blood_aura.atlas.json",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "frameCount": 10,
+    "fps": 22
+  },
+  {
+    "key": "pb_slash_gold",
+    "png": "./assets/vfx/pixelbolt/pb_slash_gold/pb_slash_gold.png",
+    "json": "./assets/vfx/pixelbolt/pb_slash_gold/pb_slash_gold.atlas.json",
+    "frameWidth": 80,
+    "frameHeight": 64,
+    "frameCount": 9,
+    "fps": 20
+  },
+  {
+    "key": "pb_blood_lotus",
+    "png": "./assets/vfx/pixelbolt/pb_blood_lotus/pb_blood_lotus.png",
+    "json": "./assets/vfx/pixelbolt/pb_blood_lotus/pb_blood_lotus.atlas.json",
+    "frameWidth": 96,
+    "frameHeight": 96,
+    "frameCount": 12,
+    "fps": 26
+  },
+  {
+    "key": "pb_holy_beam",
+    "png": "./assets/vfx/pixelbolt/pb_holy_beam/pb_holy_beam.png",
+    "json": "./assets/vfx/pixelbolt/pb_holy_beam/pb_holy_beam.atlas.json",
+    "frameWidth": 64,
+    "frameHeight": 64,
+    "frameCount": 8,
+    "fps": 18
+  }
+]
